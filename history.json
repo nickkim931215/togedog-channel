@@ -1180,5 +1180,25 @@
    "pixabay:216020"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-11-29T07:14+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "산책 중 다른 강아지와 마주쳤을 때, 곧장 '정면'으로 다가가면 절대 안 되는 중요한 이유",
+  "title": "산책할 때 직진으로 다가가면 안 되는 이유",
+  "file": "20261129_0714_morning_산책할_때_직진으로_다가가면_안_되는_이유.mp4",
+  "video_id": "CYmmaGyU-n0",
+  "publish_at": "2026-11-30T06:30:00+09:00",
+  "clips": [
+   "pixabay:46433",
+   "pixabay:62594",
+   "pixabay:369810",
+   "pixabay:147190",
+   "pixabay:317454",
+   "pixabay:31100",
+   "pixabay:115897"
+  ],
+  "bgm": "game.mp3"
  }
 ]
