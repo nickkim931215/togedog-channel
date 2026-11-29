@@ -1241,5 +1241,45 @@
   },
   "publish_at": "2026-11-30T18:00:00+09:00",
   "clips": []
+ },
+ {
+  "date": "2026-11-30T04:33+09:00",
+  "slot": "night",
+  "category": "cute",
+  "topic": "잠자기 전 이불을 앞발로 파바박 폭풍 '땅파기'하고 뱅글뱅글 도는 강아지의 귀여운 속뜻",
+  "title": "강아지가 자기 전 이불 파는 귀여운 이유",
+  "file": "20261130_0433_night_강아지가_자기_전_이불_파는_귀여운_이유.mp4",
+  "video_id": "reDTfNW5-2w",
+  "publish_at": "2026-11-30T21:00:00+09:00",
+  "clips": [
+   "pixabay:345491",
+   "pixabay:273307",
+   "pixabay:62895",
+   "pixabay:127624",
+   "pixabay:127621",
+   "pixabay:317802",
+   "pixabay:180681"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-11-30T04:40+09:00",
+  "slot": "morning",
+  "category": "breed",
+  "topic": "항상 천사처럼 생글생글 웃고 있는 사모예드의 '미소'에 숨겨진 놀라운 생존 비밀",
+  "title": "사모예드 미소에 숨겨진 놀라운 비밀",
+  "file": "20261130_0440_morning_사모예드_미소에_숨겨진_놀라운_비밀.mp4",
+  "video_id": "05jER9qnJd8",
+  "publish_at": "2026-12-01T06:30:00+09:00",
+  "clips": [
+   "pixabay-img:7220153",
+   "pixabay-img:7009188",
+   "pixabay-img:2765553",
+   "pixabay-img:6551104",
+   "pixabay-img:3505715",
+   "pixabay-img:5248944",
+   "pixabay-img:9846034"
+  ],
+  "bgm": "game.mp3"
  }
 ]
