@@ -1200,5 +1200,46 @@
    "pixabay:115897"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-11-29T18:23+09:00",
+  "slot": "noon",
+  "category": "breed",
+  "topic": "천사견 골든 리트리버가 날달걀을 입에 물어도 절대 깨뜨리지 않는 놀라운 비밀",
+  "title": "골든 리트리버가 달걀을 안 깨는 비밀",
+  "file": "20261129_1823_noon_골든_리트리버가_달걀을_안_깨는_비밀.mp4",
+  "video_id": "p6qL8yClpNY",
+  "publish_at": "2026-11-30T12:30:00+09:00",
+  "clips": [
+   "pixabay:243334",
+   "pixabay:150466",
+   "pixabay:120522",
+   "pixabay-img:7104086",
+   "pixabay:133963",
+   "pixabay:133959"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-11-29T18:28+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 오는 날 강아지와 크리스마스 산책 ❄️",
+  "file": "20261129_1828_evening_play.mp4",
+  "video_id": "uiqioUcJQ3g",
+  "play": {
+   "seed": 944487,
+   "cast": 28,
+   "time": "night",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-11-30T18:00:00+09:00",
+  "clips": []
  }
 ]
