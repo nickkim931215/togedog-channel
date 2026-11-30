@@ -1301,5 +1301,45 @@
    "pixabay:47526"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-11-30T19:33+09:00",
+  "slot": "evening",
+  "category": "walk_tips",
+  "topic": "산책할 때 강아지 리드줄을 손목에 칭칭 감으면 절대 안 되는 위험한 이유",
+  "title": "리드줄 손목에 감으면 안 되는 이유",
+  "file": "20261130_1933_evening_리드줄_손목에_감으면_안_되는_이유.mp4",
+  "video_id": "hz6xnImqYo0",
+  "publish_at": "2026-12-01T18:00:00+09:00",
+  "clips": [
+   "pixabay:217064",
+   "pixabay:85816",
+   "pixabay:115896",
+   "pixabay:26451",
+   "pixabay:3518",
+   "pixabay:128356",
+   "pixabay:382203"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-11-30T19:40+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "물 묻은 것도 아닌데 갑자기 온몸을 '푸르르' 터는 강아지의 놀라운 속뜻",
+  "title": "강아지가 온몸을 푸르르 터는 진짜 이유",
+  "file": "20261130_1940_night_강아지가_온몸을_푸르르_터는_진짜_이유.mp4",
+  "video_id": "XhhBASTZ_c0",
+  "publish_at": "2026-12-01T21:00:00+09:00",
+  "clips": [
+   "pixabay:378654",
+   "pixabay:301932",
+   "pixabay:63075",
+   "pixabay:353384",
+   "pixabay:44576",
+   "pixabay:49370",
+   "pixabay:148322"
+  ],
+  "bgm": "game.mp3"
  }
 ]
