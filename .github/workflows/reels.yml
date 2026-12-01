@@ -20,11 +20,6 @@ on:
         required: false
         default: false
         type: boolean
-      probe:
-        description: "토큰·주소 확인(읽기 전용)"
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: read
@@ -46,19 +41,12 @@ jobs:
       R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
       DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
       DRY_RUN: ${{ inputs.dry_run }}
-      PROBE: ${{ inputs.probe }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Probe Instagram token
-        if: env.PROBE == 'true'
-        run: |
-          pip install -q requests==2.34.2
-          python probe_ig.py
       - name: Publish reels
-        if: env.PROBE != 'true'
         run: |
           if [ -z "$IG_ACCESS_TOKEN" ] || [ -z "$R2_ACCESS_KEY_ID" ]; then echo "인스타/R2 비밀값 아직 없음 — 건너뜀"; exit 0; fi
           pip install -q requests==2.34.2

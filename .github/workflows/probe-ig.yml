@@ -1,0 +1,26 @@
+name: probe instagram (reels-test only)
+
+# 읽기 전용 토큰·주소 확인. reels-test 브랜치에 푸시될 때만 실행, 게시 안 함.
+on:
+  push:
+    branches: [reels-test]
+    paths: [probe_ig.py, .github/workflows/probe-ig.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q requests==2.34.2
+          python probe_ig.py
