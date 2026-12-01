@@ -15,3 +15,4 @@ for host in ("graph.instagram.com", "graph.facebook.com"):
             print(host, path if path == "me" else "IG_USER_ID", r.status_code, body)
         except Exception as e:
             print(host, path, "예외", type(e).__name__)
+# recheck 1796113480
