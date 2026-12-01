@@ -16,7 +16,7 @@ import alert
 import reels_r2
 
 KST = timezone(timedelta(hours=9))
-API = "https://graph.instagram.com/v23.0"
+API = "https://graph.facebook.com/v23.0"
 EARLY = timedelta(minutes=3)   # 정각보다 이만큼 일찍 와도 발행
 STALE = timedelta(hours=6)     # 이보다 늦은 건 올리지 않고 건너뜀 (엉뚱한 시간대 방지)
 
