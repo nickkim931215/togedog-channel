@@ -1402,5 +1402,25 @@
   },
   "publish_at": "2026-12-02T18:00:00+09:00",
   "clips": []
+ },
+ {
+  "date": "2026-12-02T03:04+09:00",
+  "slot": "night",
+  "category": "cute",
+  "topic": "스마트폰만 보고 있으면 굳이 화면 사이로 머리를 쑥 들이미는 강아지의 사랑스러운 속뜻",
+  "title": "폰만 보면 머리 들이미는 강아지 속뜻",
+  "file": "20261202_0304_night_폰만_보면_머리_들이미는_강아지_속뜻.mp4",
+  "video_id": "m7DEZ4NKhIQ",
+  "publish_at": "2026-12-02T21:00:00+09:00",
+  "clips": [
+   "pixabay:159584",
+   "pixabay:216532",
+   "pixabay:237989",
+   "pixabay:125060",
+   "pixabay:150198",
+   "pixabay:1047",
+   "pixabay:123441"
+  ],
+  "bgm": "game.mp3"
  }
 ]
