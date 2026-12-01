@@ -3,6 +3,8 @@ import os
 import requests
 
 uid, tok = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+print("토큰 길이", len(tok), "끝 공백/줄바꿈", tok != tok.strip(), "시작 2글자", tok[:2], "공백 포함", any(c.isspace() for c in tok.strip()))
+tok = tok.strip()
 for host in ("graph.instagram.com", "graph.facebook.com"):
     for path, fields in ((uid, "username,account_type,media_count"), ("me", "id,name")):
         try:
