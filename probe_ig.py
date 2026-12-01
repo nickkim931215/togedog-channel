@@ -16,3 +16,4 @@ for host in ("graph.instagram.com", "graph.facebook.com"):
         except Exception as e:
             print(host, path, "예외", type(e).__name__)
 # recheck 1796113480
+# recheck2 1796113556
