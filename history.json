@@ -1501,5 +1501,24 @@
    "pixabay:77620"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-03T08:21+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "아침 산책할 때 강아지가 유독 풀밭에 코를 콕 박고 냄새 맡는 놀라운 이유",
+  "title": "아침 산책 때 풀밭에 코 박는 놀라운 이유",
+  "file": "20261203_0821_morning_아침_산책_때_풀밭에_코_박는_놀라운_이유.mp4",
+  "video_id": "gBPKhrWM8J4",
+  "publish_at": "2026-12-04T06:30:00+09:00",
+  "clips": [
+   "pixabay:134998",
+   "pixabay:77503",
+   "pixabay:44124",
+   "pixabay:98816",
+   "pixabay:249447",
+   "pixabay:61085"
+  ],
+  "bgm": "game.mp3"
  }
 ]
