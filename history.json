@@ -1422,5 +1422,64 @@
    "pixabay:123441"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-02T18:24+09:00",
+  "slot": "morning",
+  "category": "behavior",
+  "topic": "응가할 때 눈 피하지 않고 보호자를 뚫어져라 쳐다보는 강아지의 심쿵 속뜻",
+  "title": "응가할 때 눈 맞추는 강아지 속뜻",
+  "file": "20261202_1824_morning_응가할_때_눈_맞추는_강아지_속뜻.mp4",
+  "video_id": "_Vpza_qDTZ8",
+  "publish_at": "2026-12-03T06:30:00+09:00",
+  "clips": [
+   "pixabay:268059",
+   "pixabay:131390",
+   "pixabay:356683",
+   "pixabay:213263",
+   "pixabay:85813",
+   "pixabay:20649",
+   "pixabay:38886"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-02T18:31+09:00",
+  "slot": "noon",
+  "category": "cute",
+  "topic": "보호자가 말할 때 고개를 양옆으로 '갸우뚱~' 번갈아 꺾는 강아지의 치명적으로 귀여운 속뜻",
+  "title": "강아지가 고개 갸우뚱하는 진짜 이유",
+  "file": "20261202_1831_noon_강아지가_고개_갸우뚱하는_진짜_이유.mp4",
+  "video_id": "d0iP47z6r4A",
+  "publish_at": "2026-12-03T12:30:00+09:00",
+  "clips": [
+   "pixabay:91415",
+   "pixabay:193066",
+   "pixabay:212540",
+   "pixabay:46230",
+   "pixabay:109615",
+   "pixabay:235499"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-02T18:37+09:00",
+  "slot": "evening",
+  "category": "walk_tips",
+  "topic": "저녁 산책 나가기 전, 밥부터 든든하게 먹이고 나가면 절대 안 되는 위험한 이유",
+  "title": "산책 전 밥 먹이면 절대 안 되는 이유",
+  "file": "20261202_1837_evening_산책_전_밥_먹이면_절대_안_되는_이유.mp4",
+  "video_id": "lCdxDxLU_Ik",
+  "publish_at": "2026-12-03T18:00:00+09:00",
+  "clips": [
+   "pixabay:271807",
+   "pixabay:77625",
+   "pixabay:209818",
+   "pixabay:47523",
+   "pixabay:23687",
+   "pixabay:345437",
+   "pixabay:182050"
+  ],
+  "bgm": "game.mp3"
  }
 ]
