@@ -1481,5 +1481,25 @@
    "pixabay:182050"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-02T22:16+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "신나게 장난치다가 갑자기 '치킁!' 하고 가짜 재채기 뿜는 강아지의 사랑스러운 속뜻",
+  "title": "장난칠 때 재채기하는 강아지 비밀",
+  "file": "20261202_2216_night_장난칠_때_재채기하는_강아지_비밀.mp4",
+  "video_id": "5lITCe1vjao",
+  "publish_at": "2026-12-03T21:00:00+09:00",
+  "clips": [
+   "pixabay:247472",
+   "pixabay:127276",
+   "pixabay:148508",
+   "pixabay:135024",
+   "pixabay:77507",
+   "pixabay:210511",
+   "pixabay:77620"
+  ],
+  "bgm": "game.mp3"
  }
 ]
