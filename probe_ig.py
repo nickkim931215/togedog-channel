@@ -23,3 +23,4 @@ r = requests.get("https://graph.facebook.com/v23.0/debug_token", params={"input_
 d = r.json().get("data", {})
 print("debug_token", r.status_code, {k: d.get(k) for k in ("is_valid", "type", "expires_at", "scopes", "granular_scopes")})
 # recheck4 1796192682
+# recheck5 1796193114
