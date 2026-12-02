@@ -77,6 +77,7 @@ def main():
         for k in (meta["video_key"], key):
             reels_r2.delete(k)
         print(f"✅ 릴스 게시 {media_id}")
+        alert.send(f"📸 인스타 릴스 게시 완료 — {meta['title']}")
     if failed:
         alert.send("📸 인스타 릴스 발행 실패 — " + " / ".join(failed))
         raise SystemExit("❌ 릴스 실패 " + str(len(failed)) + "건")
