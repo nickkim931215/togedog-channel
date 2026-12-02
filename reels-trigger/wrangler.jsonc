@@ -1,0 +1,13 @@
+{
+  "name": "togedog-reels-trigger",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "triggers": {
+    "crons": [
+      "28 21 * * *", "58 21 * * *",
+      "28 3 * * *", "58 3 * * *",
+      "58 8 * * *", "28 9 * * *",
+      "58 11 * * *", "28 12 * * *"
+    ]
+  }
+}
