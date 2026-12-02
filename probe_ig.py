@@ -22,3 +22,4 @@ for host in ("graph.facebook.com",):
 r = requests.get("https://graph.facebook.com/v23.0/debug_token", params={"input_token": tok, "access_token": tok}, timeout=30)
 d = r.json().get("data", {})
 print("debug_token", r.status_code, {k: d.get(k) for k in ("is_valid", "type", "expires_at", "scopes", "granular_scopes")})
+# recheck4 1796192682
