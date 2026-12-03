@@ -19,6 +19,7 @@ CACHE = BASE / "cache"
 HISTORY = BASE / "history.json"
 RECENT_VIDEOS = 90  # 최근 이만큼의 영상(약 한 달)에 쓴 클립은 제외
 PICKED: list[str] = []  # 이번 영상에서 고른 클립 → autopilot이 history에 기록 (take_picked)
+ALLOW_RECENT = False  # True 면 최근에 쓴 클립도 후보 (강아지 영상이 모자랄 때 — 12/03 사장님: 초반 영상 다시 섞어 쓰기)
 
 
 def take_picked() -> list[str]:
@@ -33,6 +34,8 @@ def _recent_ids() -> set[str]:
         history = json.loads(HISTORY.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         history = []
+    if ALLOW_RECENT:  # 이번 영상에서 이미 고른 것만 피함 (한 영상 안 중복 방지)
+        return set(PICKED)
     return {c for h in history[-RECENT_VIDEOS:] for c in h.get("clips", [])} | set(PICKED)
 
 
@@ -109,6 +112,13 @@ OTHER_ANIMAL_WORDS = {"cat", "cats", "kitten", "kitty", "deer", "fox", "meerkat"
                       "kat", "hert", "vos", "stokstaartje"}
 
 
+def _is_dog(h) -> bool:
+    """태그에 강아지 단어가 있고 다른 동물만의 영상이 아님."""
+    raw = h.get("tags", "").lower()
+    words = {w for t in raw.split(",") for w in [t.strip(), *t.split()]} | _tag_words(raw)
+    return bool(words & DOG_WORDS) and not _other_animal(h)
+
+
 def _other_animal(h) -> bool:
     """태그에 다른 동물 이름이 있고 강아지 단어는 없으면 True → 후보에서 뺌."""
     raw = h.get("tags", "").lower()
@@ -171,6 +181,8 @@ def _pixabay_cands(query, used, min_sec, key, strict=True, lang="en", subjects=(
         hit_subject = any(has(w) for w in subs)
         if strict and subs and not hit_subject:
             continue
+        if not strict and not _is_dog(h):  # 느슨한 검색이어도 강아지는 꼭 나와야 함
+            continue
         # 태그가 검색어와 많이 겹칠수록 관련도 높음 (주인공 단어는 2점)
         match = sum(has(w) for w in qwords) + hit_subject
         scored.append((match, v["height"] > v["width"], h.get("duration", 0) >= min_sec, h, v))
@@ -200,6 +212,7 @@ JUDGE_PROMPT = """유튜브 쇼츠 배경 영상을 고르는 중이야.
 
 아래 사진 {n}장은 후보 영상의 한 장면이야 (순서대로 1번~{n}번).
 이 문장이 나오는 동안 뒤에 깔렸을 때 가장 잘 어울리는 영상 번호를 골라.
+- 🐶 이 채널은 강아지 전문 채널 — 화면의 주인공은 반드시 강아지여야 함. 고양이·사슴·여우·늑대·미어캣 등 다른 동물이 주인공이면 그 동물이 문장의 행동(고개 갸우뚱 등)을 해도 무조건 탈락. 행동이 완벽히 안 맞아도 강아지가 잘 보이면 그쪽이 낫다 (강아지 > 행동 일치)
 - 문장이 말하는 대상(음식·동물·물건·장소·행동)이 실제로 화면에 보여야 함. 예: 돈가스 이야기인데 꽃이나 깃발이면 탈락
 - 강아지·고양이 이야기면 그 동물이 화면에 크게 잘 보여야 함 (멀리 작게 보이면 감점), 품종이 나오면 그 품종에 가까울수록 좋음
 - 큰 글자·로고·워터마크가 있거나, 너무 어둡거나, 흐릿하면 감점
@@ -372,8 +385,10 @@ def _pixabay_pick(tries: list[tuple[str, bool]], used, min_sec, key, context: st
         if alt and alts < 2:  # Gemini가 제안한 더 넓은 검색어를 바로 다음에 (최대 2번)
             queue.insert(0, (alt, True))
             alts += 1
-    # 끝까지 맞는 게 없으면 처음 후보 (그라데이션 배경보다는 나음)
-    return _take(first, used) if first else None
+    # 끝까지 맞는 게 없으면 처음 후보 — 단, 강아지가 나오는 것만 (다른 동물보다는 장면이 덜 맞는 강아지가 나음)
+    if first and _is_dog(first[3]):
+        return _take(first, used)
+    return None
 
 
 # ---------- 견종 ----------
@@ -633,6 +648,22 @@ def _any_dog_clip(used, min_sec, key) -> str | None:
 
 
 def _fetch_clip_main(query: str, used: set, min_sec: float = 0, context: str = "", breed: str = "") -> str | None:
+    """새 클립 먼저 → 강아지 후보가 모자라면 최근에 쓴 클립(오래전 것도)까지 넓혀서 다시."""
+    global ALLOW_RECENT
+    ALLOW_RECENT = False
+    path = _fetch_clip_once(query, used, min_sec, context, breed)
+    if not path:
+        ALLOW_RECENT = True
+        try:
+            path = _fetch_clip_once(query, used, min_sec, context, breed)
+            if path:
+                print("    ♻️ 새 영상이 모자라 예전에 쓴 클립을 다시 섞어 사용")
+        finally:
+            ALLOW_RECENT = False
+    return path
+
+
+def _fetch_clip_once(query: str, used: set, min_sec: float = 0, context: str = "", breed: str = "") -> str | None:
     """검색어에 맞는 영상 1개를 받아 로컬 경로 반환 (없으면 None → 그라데이션 배경).
     context = 영상 제목 + 이 장면의 문장 — 있으면 Gemini가 내용에 맞는 영상을 고름.
     breed = 이 장면의 견종(한국어, detect_breed) — 있으면 그 견종 영상·사진만."""
