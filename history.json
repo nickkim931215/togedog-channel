@@ -1581,5 +1581,25 @@
    "pixabay-img:4691167"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-04T05:17+09:00",
+  "slot": "morning",
+  "category": "behavior",
+  "topic": "자면서 네 발을 파다닥 구르고 귀여운 '잠꼬대' 쏟아내는 강아지의 심쿵 속뜻",
+  "title": "강아지 잠꼬대에 숨겨진 심쿵 비밀",
+  "file": "20261204_0517_morning_강아지_잠꼬대에_숨겨진_심쿵_비밀.mp4",
+  "video_id": "kCmQK873aq8",
+  "publish_at": "2026-12-05T06:30:00+09:00",
+  "clips": [
+   "pixabay:68003",
+   "pixabay:45587",
+   "pixabay:317455",
+   "pixabay:260705",
+   "pixabay:62074",
+   "pixabay:234409",
+   "pixabay:149350"
+  ],
+  "bgm": "game.mp3"
  }
 ]
