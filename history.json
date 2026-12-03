@@ -1520,5 +1520,66 @@
    "pixabay:61085"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-03T22:49+09:00",
+  "slot": "noon",
+  "category": "behavior",
+  "topic": "보호자 품에 폭 안기자마자 깊은 '한숨'을 푸우 내쉬는 강아지의 심쿵 속뜻",
+  "title": "강아지가 품에서 한숨 쉬는 심쿵 이유",
+  "file": "20261203_2249_noon_강아지가_품에서_한숨_쉬는_심쿵_이유.mp4",
+  "video_id": "i-CiZiSt7X8",
+  "publish_at": "2026-12-04T12:30:00+09:00",
+  "clips": [
+   "pixabay:130849",
+   "pixabay:238197",
+   "pixabay:222837",
+   "pixabay:68005",
+   "pixabay:46695",
+   "pixabay:20854",
+   "pixabay:387087"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-03T23:00+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 내리는 날 강아지와 크리스마스 산책 ❄️",
+  "file": "20261203_2300_evening_play.mp4",
+  "video_id": "d1A3734Sy0Y",
+  "play": {
+   "seed": 306421,
+   "cast": 39,
+   "time": "day",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-04T18:00:00+09:00",
+  "clips": []
+ },
+ {
+  "date": "2026-12-03T23:18+09:00",
+  "slot": "night",
+  "category": "breed",
+  "topic": "작고 소중한 솜뭉치 포메라니안이 원래 거대한 썰매견이었다는 놀라운 반전",
+  "title": "포메라니안이 원래 썰매견이었다고요",
+  "file": "20261203_2318_night_포메라니안이_원래_썰매견이었다고요.mp4",
+  "video_id": "jMUG82Uivdg",
+  "publish_at": "2026-12-04T21:00:00+09:00",
+  "clips": [
+   "pixabay:167957",
+   "pixabay:158935",
+   "pixabay:167956",
+   "pixabay-img:5078157",
+   "pixabay-img:8757593",
+   "pixabay-img:4691167"
+  ],
+  "bgm": "game.mp3"
  }
 ]
