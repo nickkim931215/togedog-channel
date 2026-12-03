@@ -95,6 +95,29 @@ JUDGE_ROUNDS = 4  # 장면 하나에 판단 최대 횟수 (시간·무료 한도
 JUDGE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash"]
 
 
+# 강아지 영상 채널이라 다른 동물이 주인공인 클립은 절대 쓰지 않음 (12/02 '고개 갸우뚱' 영상에 미어캣 · 사슴 · 여우 · 고양이가 나옴)
+DOG_WORDS = {"dog", "dogs", "puppy", "puppies", "doggy", "hound", "retriever", "corgi", "poodle", "terrier",
+             "개", "강아지", "반려견", "犬", "子犬", "いぬ", "hund", "welpe", "hunde", "perro", "cachorro", "chien",
+             "chiot", "cane", "cucciolo", "cão", "hond", "puppy's"}
+OTHER_ANIMAL_WORDS = {"cat", "cats", "kitten", "kitty", "deer", "fox", "meerkat", "wolf", "rabbit", "bunny", "bird", "horse",
+                      "lion", "tiger", "bear", "monkey", "squirrel", "wildlife", "zoo", "owl", "pig", "cow", "sheep",
+                      "goat", "hamster", "mouse", "raccoon", "panda", "fawn", "reindeer", "coyote", "jackal",
+                      "고양이", "사슴", "여우", "미어캣", "늑대", "토끼", "새", "말", "야생", "동물원",
+                      "猫", "ねこ", "ネコ", "鹿", "狐", "キツネ", "katze", "kätzchen", "hirsch", "reh", "fuchs",
+                      "erdmännchen", "wolf", "gato", "gatito", "ciervo", "zorro", "suricata", "chat", "chaton",
+                      "cerf", "renard", "suricate", "gatto", "cervo", "volpe", "suricato", "veado", "raposa",
+                      "kat", "hert", "vos", "stokstaartje"}
+
+
+def _other_animal(h) -> bool:
+    """태그에 다른 동물 이름이 있고 강아지 단어는 없으면 True → 후보에서 뺌."""
+    raw = h.get("tags", "").lower()
+    words = {w for t in raw.split(",") for w in [t.strip(), *t.split()]} | _tag_words(raw)
+    if words & DOG_WORDS:
+        return False
+    return bool(words & OTHER_ANIMAL_WORDS)
+
+
 def _norm(w: str) -> str:
     w = w.lower().strip()
     w = SYNONYMS.get(w, w)
@@ -143,7 +166,7 @@ def _pixabay_cands(query, used, min_sec, key, strict=True, lang="en", subjects=(
         else:  # 태그 통째 + 낱말 (일본어·중국어는 띄어쓰기가 없어 글자 포함으로 봄)
             tags = {w for t in raw.split(",") for w in [t.strip(), *t.split()]}
         has = (lambda w: w in raw) if lang in ("ja", "zh") else (lambda w: w in tags)  # noqa: E731
-        if not v or _tag_words(raw) & SKIP_TAGS:
+        if not v or _tag_words(raw) & SKIP_TAGS or _other_animal(h):
             continue
         hit_subject = any(has(w) for w in subs)
         if strict and subs and not hit_subject:
