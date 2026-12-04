@@ -1621,5 +1621,65 @@
    "pixabay:20854"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-05T04:53+09:00",
+  "slot": "evening",
+  "category": "cute",
+  "topic": "퇴근하고 현관문 열면 꼭 입에 인형 물고 엉덩이 흔들며 마중 나오는 강아지의 심쿵 속뜻",
+  "title": "퇴근길 인형 물고 반기는 강아지 속뜻",
+  "file": "20261205_0453_evening_퇴근길_인형_물고_반기는_강아지_속뜻.mp4",
+  "video_id": "lKAuggkpg9Y",
+  "publish_at": "2026-12-05T18:00:00+09:00",
+  "clips": [
+   "pixabay:156318",
+   "pixabay:44123",
+   "pixabay:115039",
+   "pixabay:20843",
+   "pixabay:364878",
+   "pixabay:353383",
+   "pixabay:135025"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-05T04:59+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "눈 마주치면 지그시 눈을 천천히 깜빡이는 강아지의 심쿵 속뜻",
+  "title": "강아지가 눈을 천천히 깜빡이는 이유",
+  "file": "20261205_0459_night_강아지가_눈을_천천히_깜빡이는_이유.mp4",
+  "video_id": "bC5MxHzGHbc",
+  "publish_at": "2026-12-05T21:00:00+09:00",
+  "clips": [
+   "pixabay:137704",
+   "pixabay:15305",
+   "pixabay:109616",
+   "pixabay:197239",
+   "pixabay:27400",
+   "pixabay:37916",
+   "pixabay:85663"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-05T05:07+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "아침 산책 나갈 때 매일 걷던 길을 딱 '반대 방향'으로 돌아야 하는 놀라운 이유",
+  "title": "산책길 반대로 걸어야 하는 이유",
+  "file": "20261205_0507_morning_산책길_반대로_걸어야_하는_이유.mp4",
+  "video_id": "a8qdNyyMV2I",
+  "publish_at": "2026-12-06T06:30:00+09:00",
+  "clips": [
+   "pixabay:4028",
+   "pixabay:98830",
+   "pixabay:4727",
+   "pixabay:20552",
+   "pixabay:98821",
+   "pixabay:231601",
+   "pixabay:72920"
+  ],
+  "bgm": "game.mp3"
  }
 ]
