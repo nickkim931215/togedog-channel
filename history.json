@@ -1700,5 +1700,27 @@
    "pixabay:116652"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-05T18:44+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 내리는 날 강아지와 겨울 산책 ❄️",
+  "file": "20261205_1844_evening_play.mp4",
+  "video_id": "nmInX6I9T-w",
+  "play": {
+   "seed": 463896,
+   "cast": 22,
+   "time": "day",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-06T18:00:00+09:00",
+  "clips": []
  }
 ]
