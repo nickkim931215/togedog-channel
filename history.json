@@ -1742,5 +1742,25 @@
    "pixabay:369794"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-06T07:28+09:00",
+  "slot": "morning",
+  "category": "behavior",
+  "topic": "눈만 마주치면 귀를 뒤로 납작 접고 '물개'가 되어 다가오는 강아지의 심쿵 속뜻",
+  "title": "강아지가 물개처럼 귀를 접는 심쿵 이유",
+  "file": "20261206_0728_morning_강아지가_물개처럼_귀를_접는_심쿵_이유.mp4",
+  "video_id": "gWB5l3dW_54",
+  "publish_at": "2026-12-07T06:30:00+09:00",
+  "clips": [
+   "pixabay:110147",
+   "pixabay:229559",
+   "pixabay:306717",
+   "pixabay:15305",
+   "pixabay:135025",
+   "pixabay:63074",
+   "pixabay:109816"
+  ],
+  "bgm": "game.mp3"
  }
 ]
