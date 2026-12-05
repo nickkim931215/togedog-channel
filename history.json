@@ -1681,5 +1681,24 @@
    "pixabay:72920"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-05T11:01+09:00",
+  "slot": "noon",
+  "category": "cute",
+  "topic": "배 긁어주면 뒷다리를 허공에서 '탈탈탈' 폭풍 발길질하는 강아지의 귀여운 비밀",
+  "title": "강아지 배 긁으면 다리 떠는 귀여운 비밀",
+  "file": "20261205_1101_noon_강아지_배_긁으면_다리_떠는_귀여운_비밀.mp4",
+  "video_id": "4FiqLXEC3TE",
+  "publish_at": "2026-12-06T12:30:00+09:00",
+  "clips": [
+   "pixabay:217089",
+   "pixabay:57275",
+   "pixabay:15305",
+   "pixabay:135025",
+   "pixabay:109611",
+   "pixabay:116652"
+  ],
+  "bgm": "game.mp3"
  }
 ]
