@@ -1722,5 +1722,25 @@
   },
   "publish_at": "2026-12-06T18:00:00+09:00",
   "clips": []
+ },
+ {
+  "date": "2026-12-06T04:29+09:00",
+  "slot": "night",
+  "category": "walk_tips",
+  "topic": "산책 다녀와서 강아지 발 씻기고 그냥 '자연 건조'하면 절대 안 되는 의외의 이유",
+  "title": "강아지 발 자연 건조가 위험한 이유",
+  "file": "20261206_0429_night_강아지_발_자연_건조가_위험한_이유.mp4",
+  "video_id": "ksrsM2o7S0Y",
+  "publish_at": "2026-12-06T21:00:00+09:00",
+  "clips": [
+   "pixabay:77508",
+   "pixabay:250620",
+   "pixabay:68120",
+   "pixabay:135025",
+   "pixabay:240197",
+   "pixabay:152379",
+   "pixabay:369794"
+  ],
+  "bgm": "game.mp3"
  }
 ]
