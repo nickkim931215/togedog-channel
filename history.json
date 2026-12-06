@@ -1822,5 +1822,24 @@
    "pixabay:32971"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-07T07:28+09:00",
+  "slot": "morning",
+  "category": "breed",
+  "topic": "온 길바닥을 킁킁 훑고 다니는 비글의 '커다란 펄럭 귀'에 숨겨진 놀라운 비밀",
+  "title": "비글의 커다란 귀에 숨겨진 비밀",
+  "file": "20261207_0728_morning_비글의_커다란_귀에_숨겨진_비밀.mp4",
+  "video_id": "EUryt0g6n9E",
+  "publish_at": "2026-12-08T06:30:00+09:00",
+  "clips": [
+   "pixabay:127159",
+   "pixabay:236911",
+   "pixabay:236909",
+   "pixabay:236908",
+   "pixabay-img:3324618",
+   "pixabay-img:3635985"
+  ],
+  "bgm": "game.mp3"
  }
 ]
