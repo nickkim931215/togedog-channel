@@ -1762,5 +1762,45 @@
    "pixabay:109816"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-06T18:27+09:00",
+  "slot": "noon",
+  "category": "walk_tips",
+  "topic": "산책 중 길바닥에 고인 '빗물 웅덩이'를 강아지가 절대 핥아먹게 두면 안 되는 위험한 이유",
+  "title": "길바닥 빗물 웅덩이 절대 먹이면 안 되는 이유",
+  "file": "20261206_1827_noon_길바닥_빗물_웅덩이_절대_먹이면_안_되는_이유.mp4",
+  "video_id": "Ko6GYA9wb4k",
+  "publish_at": "2026-12-07T12:30:00+09:00",
+  "clips": [
+   "pixabay:190996",
+   "pixabay:130172",
+   "pixabay:210733",
+   "pixabay:98828",
+   "pixabay:181705",
+   "pixabay:238759",
+   "pixabay:37130"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-06T18:34+09:00",
+  "slot": "evening",
+  "category": "cute",
+  "topic": "장난감 던져달라고 물고 와놓고, 막상 손 뻗으면 홱 빼앗아가는 강아지의 귀여운 밀당 속뜻",
+  "title": "장난감 물고 와서 도망치는 강아지 속뜻",
+  "file": "20261206_1834_evening_장난감_물고_와서_도망치는_강아지_속뜻.mp4",
+  "video_id": "uUIE-oF9T1E",
+  "publish_at": "2026-12-07T18:00:00+09:00",
+  "clips": [
+   "pixabay:38995",
+   "pixabay:62925",
+   "pixabay:30519",
+   "pixabay:156318",
+   "pixabay:228655",
+   "pixabay:232826",
+   "pixabay:111256"
+  ],
+  "bgm": "game.mp3"
  }
 ]
