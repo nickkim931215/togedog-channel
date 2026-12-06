@@ -1802,5 +1802,25 @@
    "pixabay:111256"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-07T04:30+09:00",
+  "slot": "night",
+  "category": "walk_tips",
+  "topic": "산책할 때 횡단보도 앞에서 강아지를 굳이 '앉아' 시키면 안 되는 의외의 위험한 이유",
+  "title": "횡단보도에서 강아지 앉히면 위험한 이유",
+  "file": "20261207_0430_night_횡단보도에서_강아지_앉히면_위험한_이유.mp4",
+  "video_id": "uuErxY67Rzc",
+  "publish_at": "2026-12-07T21:00:00+09:00",
+  "clips": [
+   "pixabay:132494",
+   "pixabay:3166",
+   "pixabay:188816",
+   "pixabay:350934",
+   "pixabay:14869",
+   "pixabay:140724",
+   "pixabay:32971"
+  ],
+  "bgm": "game.mp3"
  }
 ]
