@@ -1841,5 +1841,67 @@
    "pixabay-img:3635985"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-07T19:30+09:00",
+  "slot": "noon",
+  "category": "behavior",
+  "topic": "화장실만 가면 문 앞까지 굳이 졸졸 따라와 보초 서는 강아지의 심쿵 속뜻",
+  "title": "화장실 문 앞 지키는 강아지의 속뜻",
+  "file": "20261207_1930_noon_화장실_문_앞_지키는_강아지의_속뜻.mp4",
+  "video_id": "6T3G5ZkG1J0",
+  "publish_at": "2026-12-08T12:30:00+09:00",
+  "clips": [
+   "pixabay:29193",
+   "pixabay:5938",
+   "pixabay:15305",
+   "pixabay:109614",
+   "pixabay:156318",
+   "pixabay:210733",
+   "pixabay:251873"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-07T19:35+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 내리는 크리스마스 마을 산책 🎄",
+  "file": "20261207_1935_evening_play.mp4",
+  "video_id": "rowfEv2orHI",
+  "play": {
+   "seed": 639716,
+   "cast": 34,
+   "time": "day",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-08T18:00:00+09:00",
+  "clips": []
+ },
+ {
+  "date": "2026-12-07T19:47+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "혼나거나 긴장했을 때 눈치 없이 입 찢어지게 '하품' 쩌억 하는 강아지의 억울한 반전 속뜻",
+  "title": "혼날 때 하품하는 강아지 반전 속뜻",
+  "file": "20261207_1947_night_혼날_때_하품하는_강아지_반전_속뜻.mp4",
+  "video_id": "YDmO7-crGfk",
+  "publish_at": "2026-12-08T21:00:00+09:00",
+  "clips": [
+   "pixabay:15305",
+   "pixabay:45144",
+   "pixabay:24972",
+   "pixabay:108132",
+   "pixabay:139433",
+   "pixabay:26314",
+   "pixabay:74342"
+  ],
+  "bgm": "game.mp3"
  }
 ]
