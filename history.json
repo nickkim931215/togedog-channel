@@ -1983,5 +1983,25 @@
    "pixabay:8024"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-09T07:37+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "산책 중 강아지가 응가하자마자 바로 집으로 홱 돌아가면 절대 안 되는 의외의 이유",
+  "title": "강아지 배변 후 바로 집 가면 안 되는 이유",
+  "file": "20261209_0737_morning_강아지_배변_후_바로_집_가면_안_되는_이유.mp4",
+  "video_id": "WV8bNtLRr4Q",
+  "publish_at": "2026-12-10T06:30:00+09:00",
+  "clips": [
+   "pixabay:62286",
+   "pixabay:40673",
+   "pixabay:67822",
+   "pixabay:33572",
+   "pixabay:4030",
+   "pixabay:63218",
+   "pixabay:69969"
+  ],
+  "bgm": "game.mp3"
  }
 ]
