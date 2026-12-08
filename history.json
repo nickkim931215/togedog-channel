@@ -1943,5 +1943,45 @@
    "pixabay:111257"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-08T21:21+09:00",
+  "slot": "evening",
+  "category": "walk_tips",
+  "topic": "산책할 때 강아지가 앞서간다고 리드줄을 뒤로 팽팽하게 당기면 절대 안 되는 의외의 이유",
+  "title": "산책할 때 줄 당기면 안 되는 의외의 이유",
+  "file": "20261208_2121_evening_산책할_때_줄_당기면_안_되는_의외의_이유.mp4",
+  "video_id": "f65noyHYet0",
+  "publish_at": "2026-12-09T18:00:00+09:00",
+  "clips": [
+   "pixabay:116946",
+   "pixabay:3151",
+   "pixabay:23684",
+   "pixabay:21180",
+   "pixabay:83",
+   "pixabay:18333",
+   "pixabay:98819"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-08T21:27+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "쓰다듬다가 손을 멈추면 코로 툭툭 밀어 올리는 강아지의 심쿵 속뜻",
+  "title": "강아지가 코로 손을 툭툭 치는 이유",
+  "file": "20261208_2127_night_강아지가_코로_손을_툭툭_치는_이유.mp4",
+  "video_id": "DRCbItsn2EU",
+  "publish_at": "2026-12-09T21:00:00+09:00",
+  "clips": [
+   "pixabay:251873",
+   "pixabay:135025",
+   "pixabay:262181",
+   "pixabay:49330",
+   "pixabay:15002",
+   "pixabay:57179",
+   "pixabay:8024"
+  ],
+  "bgm": "game.mp3"
  }
 ]
