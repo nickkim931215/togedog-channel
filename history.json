@@ -2023,5 +2023,46 @@
    "pixabay:235498"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-09T22:35+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 내리는 날 강아지와 크리스마스 산책 ❄️",
+  "file": "20261209_2235_evening_play.mp4",
+  "video_id": "yV0ZTMZQx50",
+  "play": {
+   "seed": 823310,
+   "cast": 38,
+   "time": "day",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-10T18:00:00+09:00",
+  "clips": []
+ },
+ {
+  "date": "2026-12-09T22:57+09:00",
+  "slot": "night",
+  "category": "breed",
+  "topic": "찹쌀떡처럼 쭉쭉 늘어나는 시바견의 말랑한 '볼살'에 숨겨진 놀라운 생존 비밀",
+  "title": "시바견 볼살의 놀라운 생존 비밀",
+  "file": "20261209_2257_night_시바견_볼살의_놀라운_생존_비밀.mp4",
+  "video_id": "SCFISdDUNfE",
+  "publish_at": "2026-12-10T21:00:00+09:00",
+  "clips": [
+   "pixabay:205716",
+   "pixabay:165806",
+   "pixabay:156317",
+   "pixabay:205717",
+   "pixabay:179190",
+   "pixabay:318057"
+  ],
+  "bgm": "game.mp3"
  }
 ]
