@@ -2064,5 +2064,45 @@
    "pixabay:318057"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-10T10:44+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "아침 산책 나가기 전 강아지에게 사료나 간식을 딱 '한 조각' 먹이고 나가야 하는 의외의 이유",
+  "title": "아침 산책 전 간식 한 조각의 비밀",
+  "file": "20261210_1044_morning_아침_산책_전_간식_한_조각의_비밀.mp4",
+  "video_id": "pNdzC-Wak9s",
+  "publish_at": "2026-12-11T06:30:00+09:00",
+  "clips": [
+   "pixabay:46106",
+   "pixabay:120874",
+   "pixabay:125362",
+   "pixabay:116943",
+   "pixabay:369812",
+   "pixabay:104252",
+   "pixabay:57181"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-10T10:51+09:00",
+  "slot": "noon",
+  "category": "cute",
+  "topic": "뒷다리를 개구리처럼 뒤로 쫙 뻗고 바닥에 납작 엎드리는 강아지의 치명적으로 귀여운 비밀",
+  "title": "뒷다리 쫙 뻗고 엎드리는 강아지의 비밀",
+  "file": "20261210_1051_noon_뒷다리_쫙_뻗고_엎드리는_강아지의_비밀.mp4",
+  "video_id": "7l0GGApNdvk",
+  "publish_at": "2026-12-11T12:30:00+09:00",
+  "clips": [
+   "pixabay:3619",
+   "pixabay:153840",
+   "pixabay:106732",
+   "pixabay:106735",
+   "pixabay:132358",
+   "pixabay:197226",
+   "pixabay:115504"
+  ],
+  "bgm": "game.mp3"
  }
 ]
