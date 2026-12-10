@@ -2124,5 +2124,25 @@
    "pixabay:106729"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-11T00:58+09:00",
+  "slot": "night",
+  "category": "walk_tips",
+  "topic": "산책 중에 벤치에 앉아 강아지와 딱 '5분 멍때리기'를 해줘야 하는 놀라운 이유",
+  "title": "산책 중 5분 멍때려야 하는 이유",
+  "file": "20261211_0058_night_산책_중_5분_멍때려야_하는_이유.mp4",
+  "video_id": "TFxK2XeYvPQ",
+  "publish_at": "2026-12-11T21:00:00+09:00",
+  "clips": [
+   "pixabay:71520",
+   "pixabay:85562",
+   "pixabay:64602",
+   "pixabay:124864",
+   "pixabay:111930",
+   "pixabay:14869",
+   "pixabay:32404"
+  ],
+  "bgm": "game.mp3"
  }
 ]
