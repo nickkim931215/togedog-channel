@@ -2183,5 +2183,27 @@
    "pixabay-img:4018429"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-11T16:47+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 오는 날 하루랑 크리스마스 산책 🎄",
+  "file": "20261211_1647_evening_play.mp4",
+  "video_id": "_1N5Ss16ST8",
+  "play": {
+   "seed": 975241,
+   "cast": 18,
+   "time": "night",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-12T18:00:00+09:00",
+  "clips": []
  }
 ]
