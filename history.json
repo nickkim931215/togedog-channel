@@ -2144,5 +2144,44 @@
    "pixabay:32404"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-11T13:43+09:00",
+  "slot": "morning",
+  "category": "behavior",
+  "topic": "아침에 눈뜨자마자 보호자 얼굴을 혀로 폭풍 핥아 깨우는 강아지의 심쿵 속뜻",
+  "title": "아침마다 얼굴 핥는 강아지의 심쿵 속뜻",
+  "file": "20261211_1343_morning_아침마다_얼굴_핥는_강아지의_심쿵_속뜻.mp4",
+  "video_id": "a30_JQDmOoc",
+  "publish_at": "2026-12-12T06:30:00+09:00",
+  "clips": [
+   "pixabay:120874",
+   "pixabay:179071",
+   "pixabay:113802",
+   "pixabay:371856",
+   "pixabay:15305",
+   "pixabay:132355",
+   "pixabay:160476"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-11T13:49+09:00",
+  "slot": "noon",
+  "category": "breed",
+  "topic": "세상에서 제일 작으면서 대형견 앞에서도 절대 기죽지 않는 치와와의 놀라운 반전 비밀",
+  "title": "대형견 앞에서도 당당한 치와와의 반전 비밀",
+  "file": "20261211_1349_noon_대형견_앞에서도_당당한_치와와의_반전_비밀.mp4",
+  "video_id": "9pcDiAwjB-E",
+  "publish_at": "2026-12-12T12:30:00+09:00",
+  "clips": [
+   "pixabay:185938",
+   "pixabay:37172",
+   "pixabay:246372",
+   "pixabay:229565",
+   "pixabay-img:1850477",
+   "pixabay-img:4018429"
+  ],
+  "bgm": "game.mp3"
  }
 ]
