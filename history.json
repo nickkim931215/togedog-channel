@@ -2205,5 +2205,25 @@
   },
   "publish_at": "2026-12-12T18:00:00+09:00",
   "clips": []
+ },
+ {
+  "date": "2026-12-12T02:07+09:00",
+  "slot": "night",
+  "category": "cute",
+  "topic": "부르면 일어날 생각은 전혀 없고 누워서 꼬리만 '타닥타닥' 바닥 치는 강아지의 치명적인 귀여운 속뜻",
+  "title": "부르면 꼬리만 치는 강아지 속뜻",
+  "file": "20261212_0207_night_부르면_꼬리만_치는_강아지_속뜻.mp4",
+  "video_id": "5WeXI7KliWY",
+  "publish_at": "2026-12-12T21:00:00+09:00",
+  "clips": [
+   "pixabay:368117",
+   "pixabay:123246",
+   "pixabay:15304",
+   "pixabay:159904",
+   "pixabay:157990",
+   "pixabay:140274",
+   "pixabay:28336"
+  ],
+  "bgm": "game.mp3"
  }
 ]
