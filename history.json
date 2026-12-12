@@ -2266,5 +2266,25 @@
    "pixabay-img:1772759"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-12T16:50+09:00",
+  "slot": "evening",
+  "category": "walk_tips",
+  "topic": "어두운 저녁 산책할 때 스마트폰 손전등을 강아지 앞길에 비춰주면 안 되는 의외의 이유",
+  "title": "밤 산책 때 손전등 비추면 안 되는 이유",
+  "file": "20261212_1650_evening_밤_산책_때_손전등_비추면_안_되는_이유.mp4",
+  "video_id": "hn9AmFGoK_M",
+  "publish_at": "2026-12-13T18:00:00+09:00",
+  "clips": [
+   "pixabay:158100",
+   "pixabay:98825",
+   "pixabay:116041",
+   "pixabay:233577",
+   "pixabay:248278",
+   "pixabay:48470",
+   "pixabay:5631"
+  ],
+  "bgm": "game.mp3"
  }
 ]
