@@ -2225,5 +2225,46 @@
    "pixabay:28336"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-12T13:29+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "아침 산책 나가기 직전, 현관문 앞에서 딱 '10초 기다리기'를 꼭 해줘야 하는 놀라운 이유",
+  "title": "산책 전 현관문 10초 대기가 중요한 이유",
+  "file": "20261212_1329_morning_산책_전_현관문_10초_대기가_중요한_이유.mp4",
+  "video_id": "J8v_P8wE4Pw",
+  "publish_at": "2026-12-13T06:30:00+09:00",
+  "clips": [
+   "pixabay:45973",
+   "pixabay:45972",
+   "pixabay:215370",
+   "pixabay:168077",
+   "pixabay:98815",
+   "pixabay:179837",
+   "pixabay:98814",
+   "pixabay:98824"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-12T13:35+09:00",
+  "slot": "noon",
+  "category": "breed",
+  "topic": "온몸에 매력적인 점박이 무늬 달마시안이 태어날 땐 '점 하나 없는' 순백색이라는 놀라운 반전",
+  "title": "달마시안의 충격적인 반전 비밀",
+  "file": "20261212_1335_noon_달마시안의_충격적인_반전_비밀.mp4",
+  "video_id": "5VJmFr_VaTI",
+  "publish_at": "2026-12-13T12:30:00+09:00",
+  "clips": [
+   "pixabay-img:4016668",
+   "pixabay-img:7234498",
+   "pixabay-img:1598990",
+   "pixabay-img:3669545",
+   "pixabay-img:6004750",
+   "pixabay-img:7593666",
+   "pixabay-img:1772759"
+  ],
+  "bgm": "game.mp3"
  }
 ]
