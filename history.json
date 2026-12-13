@@ -2346,5 +2346,27 @@
    "pixabay:229555"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-13T17:07+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 펑펑 내리는 날 뭉치랑 겨울 산책 ❄️",
+  "file": "20261213_1707_evening_play.mp4",
+  "video_id": "_6gQN6DKfys",
+  "play": {
+   "seed": 149250,
+   "cast": 28,
+   "time": "day",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-14T18:00:00+09:00",
+  "clips": []
  }
 ]
