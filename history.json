@@ -2306,5 +2306,45 @@
    "pixabay:368117"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-13T12:16+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "산책 나갈 때 엘리베이터에서 강아지를 절대 바닥에 세워두면 안 되는 위험한 이유",
+  "title": "엘리베이터 강아지 바닥에 두면 위험한 이유",
+  "file": "20261213_1216_morning_엘리베이터_강아지_바닥에_두면_위험한_이유.mp4",
+  "video_id": "ncPeuHkVR_g",
+  "publish_at": "2026-12-14T06:30:00+09:00",
+  "clips": [
+   "pixabay:229561",
+   "pixabay:77626",
+   "pixabay:180682",
+   "pixabay:8251",
+   "pixabay:287299",
+   "pixabay:110228",
+   "pixabay:217090"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-13T12:21+09:00",
+  "slot": "noon",
+  "category": "cute",
+  "topic": "물 시원하게 마시고 굳이 보호자 바지에 축축한 입을 '쓱' 닦고 가는 강아지의 귀여운 속뜻",
+  "title": "물 먹고 바지에 입 닦는 진짜 이유",
+  "file": "20261213_1221_noon_물_먹고_바지에_입_닦는_진짜_이유.mp4",
+  "video_id": "PQ6t9AxJvIU",
+  "publish_at": "2026-12-14T12:30:00+09:00",
+  "clips": [
+   "pixabay:111254",
+   "pixabay:233504",
+   "pixabay:60132",
+   "pixabay:4029",
+   "pixabay:119799",
+   "pixabay:300839",
+   "pixabay:229555"
+  ],
+  "bgm": "game.mp3"
  }
 ]
