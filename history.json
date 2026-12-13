@@ -2368,5 +2368,24 @@
   },
   "publish_at": "2026-12-14T18:00:00+09:00",
   "clips": []
+ },
+ {
+  "date": "2026-12-14T00:00+09:00",
+  "slot": "night",
+  "category": "breed",
+  "topic": "근엄한 할아버지 같은 슈나우저의 멋진 '턱수염'에 숨겨진 놀라운 생존 비밀",
+  "title": "슈나우저 턱수염의 놀라운 비밀",
+  "file": "20261214_0000_night_슈나우저_턱수염의_놀라운_비밀.mp4",
+  "video_id": "Q4sUjTSgLGk",
+  "publish_at": "2026-12-14T21:00:00+09:00",
+  "clips": [
+   "pixabay-img:1053662",
+   "pixabay-img:8442183",
+   "pixabay-img:4154203",
+   "pixabay-img:275936",
+   "pixabay-img:5050560",
+   "pixabay-img:1150228"
+  ],
+  "bgm": "game.mp3"
  }
 ]
