@@ -2447,5 +2447,25 @@
    "pixabay:342355"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-15T01:20+09:00",
+  "slot": "night",
+  "category": "breed",
+  "topic": "세상에서 제일 착한 천사견 골든 리트리버가 날달걀을 입에 물어도 절대 깨뜨리지 않는 놀라운 비밀",
+  "title": "리트리버가 달걀을 안 깨뜨리는 비밀",
+  "file": "20261215_0120_night_리트리버가_달걀을_안_깨뜨리는_비밀.mp4",
+  "video_id": "MSlzgELJRYs",
+  "publish_at": "2026-12-15T21:00:00+09:00",
+  "clips": [
+   "pixabay:200622",
+   "pixabay:150466",
+   "pixabay:24046",
+   "pixabay:77623",
+   "pixabay:117640",
+   "pixabay:243334",
+   "pixabay:168073"
+  ],
+  "bgm": "game.mp3"
  }
 ]
