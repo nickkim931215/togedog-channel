@@ -2387,5 +2387,45 @@
    "pixabay-img:1150228"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-14T11:39+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "아침 산책 시작하자마자 절대 뛰지 말고 첫 5분은 '천천히' 걸어야 하는 놀라운 이유",
+  "title": "아침 산책 첫 5분 절대 뛰면 안 되는 이유",
+  "file": "20261214_1139_morning_아침_산책_첫_5분_절대_뛰면_안_되는_이유.mp4",
+  "video_id": "3cHf0pdAtOk",
+  "publish_at": "2026-12-15T06:30:00+09:00",
+  "clips": [
+   "pixabay:216019",
+   "pixabay:335863",
+   "pixabay:77510",
+   "pixabay:176686",
+   "pixabay:98822",
+   "pixabay:111251",
+   "pixabay:8752"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-14T11:44+09:00",
+  "slot": "noon",
+  "category": "behavior",
+  "topic": "보호자 무릎에 턱을 '털썩' 올려놓고 아련하게 쳐다보는 강아지의 심쿵 속뜻",
+  "title": "무릎에 턱 괴는 강아지 속뜻",
+  "file": "20261214_1144_noon_무릎에_턱_괴는_강아지_속뜻.mp4",
+  "video_id": "xrO1EDQ6F08",
+  "publish_at": "2026-12-15T12:30:00+09:00",
+  "clips": [
+   "pixabay:286902",
+   "pixabay:78068",
+   "pixabay:110229",
+   "pixabay:302971",
+   "pixabay:45588",
+   "pixabay:372467",
+   "pixabay:251881"
+  ],
+  "bgm": "game.mp3"
  }
 ]
