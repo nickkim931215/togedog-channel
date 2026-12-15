@@ -2528,5 +2528,25 @@
   },
   "publish_at": "2026-12-16T18:00:00+09:00",
   "clips": []
+ },
+ {
+  "date": "2026-12-15T21:11+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "잠들기 전 푹신한 이불을 앞발로 '파바박' 격하게 파헤치는 강아지의 심쿵 속뜻",
+  "title": "강아지가 이불 파헤치는 진짜 이유",
+  "file": "20261215_2111_night_강아지가_이불_파헤치는_진짜_이유.mp4",
+  "video_id": "w1BafdlPLf8",
+  "publish_at": "2026-12-16T21:00:00+09:00",
+  "clips": [
+   "pixabay:25094",
+   "pixabay:111252",
+   "pixabay:84757",
+   "pixabay:37477",
+   "pixabay:77511",
+   "pixabay:320471",
+   "pixabay:127644"
+  ],
+  "bgm": "game.mp3"
  }
 ]
