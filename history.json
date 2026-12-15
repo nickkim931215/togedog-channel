@@ -2467,5 +2467,66 @@
    "pixabay:168073"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-15T17:55+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "아침 산책할 때 이슬 맺힌 풀밭에 강아지를 함부로 들어가게 두면 안 되는 의외의 위험한 이유",
+  "title": "아침 풀밭 산책이 위험한 이유",
+  "file": "20261215_1755_morning_아침_풀밭_산책이_위험한_이유.mp4",
+  "video_id": "P6pvY2ug3h8",
+  "publish_at": "2026-12-16T06:30:00+09:00",
+  "clips": [
+   "pixabay:109817",
+   "pixabay:202576",
+   "pixabay:28336",
+   "pixabay:2296",
+   "pixabay:299586",
+   "pixabay:175478",
+   "pixabay:110227"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-15T18:03+09:00",
+  "slot": "noon",
+  "category": "behavior",
+  "topic": "보호자만 보면 앞다리 쭉 뻗고 엉덩이 번쩍 들며 '기지개' 켜는 강아지의 심쿵 속뜻",
+  "title": "보호자 보고 기지개 켜는 심쿵 속뜻",
+  "file": "20261215_1803_noon_보호자_보고_기지개_켜는_심쿵_속뜻.mp4",
+  "video_id": "24_Z_mHxo4M",
+  "publish_at": "2026-12-16T12:30:00+09:00",
+  "clips": [
+   "pixabay:127627",
+   "pixabay:77504",
+   "pixabay:233673",
+   "pixabay:31597",
+   "pixabay:131920",
+   "pixabay:77509"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-15T18:08+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 내리는 크리스마스 동네 산책 🎄",
+  "file": "20261215_1808_evening_play.mp4",
+  "video_id": "f7BqdiMzXFs",
+  "play": {
+   "seed": 325698,
+   "cast": 24,
+   "time": "night",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-16T18:00:00+09:00",
+  "clips": []
  }
 ]
