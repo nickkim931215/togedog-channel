@@ -2588,5 +2588,25 @@
    "pixabay:23686"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-16T16:27+09:00",
+  "slot": "evening",
+  "category": "walk_tips",
+  "topic": "산책할 때 다른 강아지와 마주치면 똑바로 직진하지 말고 '곡선'으로 돌아 걸어야 하는 놀라운 이유",
+  "title": "산책할 때 곡선으로 걸어야 하는 이유",
+  "file": "20261216_1627_evening_산책할_때_곡선으로_걸어야_하는_이유.mp4",
+  "video_id": "R7TkJRqwAoM",
+  "publish_at": "2026-12-17T18:00:00+09:00",
+  "clips": [
+   "pixabay:256244",
+   "pixabay:236692",
+   "pixabay:98820",
+   "pixabay:156962",
+   "pixabay:231679",
+   "pixabay:50266",
+   "pixabay:364452"
+  ],
+  "bgm": "game.mp3"
  }
 ]
