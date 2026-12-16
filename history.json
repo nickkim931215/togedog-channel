@@ -2627,5 +2627,25 @@
    "pixabay:229571"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-17T05:25+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "산책 나갈 때 리드줄을 손목에 칭칭 감아 잡으면 절대 안 되는 의외의 위험한 이유",
+  "title": "리드줄 손목에 감으면 안 되는 이유",
+  "file": "20261217_0525_morning_리드줄_손목에_감으면_안_되는_이유.mp4",
+  "video_id": "ZWAl_I_eOJU",
+  "publish_at": "2026-12-18T06:30:00+09:00",
+  "clips": [
+   "pixabay:159169",
+   "pixabay:109814",
+   "pixabay:598",
+   "pixabay:47892",
+   "pixabay:246848",
+   "pixabay:217067",
+   "pixabay:45934"
+  ],
+  "bgm": "game.mp3"
  }
 ]
