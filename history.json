@@ -2689,5 +2689,25 @@
   },
   "publish_at": "2026-12-18T18:00:00+09:00",
   "clips": []
+ },
+ {
+  "date": "2026-12-18T02:20+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "다정하게 말 걸어주면 고개를 요리조리 '갸우뚱' 기울이는 강아지의 심쿵 속뜻",
+  "title": "강아지가 고개를 갸우뚱 기울이는 이유",
+  "file": "20261218_0220_night_강아지가_고개를_갸우뚱_기울이는_이유.mp4",
+  "video_id": "bixevAQ6jIs",
+  "publish_at": "2026-12-18T21:00:00+09:00",
+  "clips": [
+   "pixabay:157288",
+   "pixabay:87875",
+   "pixabay:98829",
+   "pixabay:219661",
+   "pixabay:109612",
+   "pixabay:299587",
+   "pixabay:111253"
+  ],
+  "bgm": "game.mp3"
  }
 ]
