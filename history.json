@@ -2647,5 +2647,47 @@
    "pixabay:45934"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-17T16:44+09:00",
+  "slot": "noon",
+  "category": "cute",
+  "topic": "보호자 양말만 쏙 골라 물고 냅다 도망치는 강아지의 치명적으로 귀여운 속뜻",
+  "title": "강아지가 양말 물고 튀는 진짜 이유",
+  "file": "20261217_1644_noon_강아지가_양말_물고_튀는_진짜_이유.mp4",
+  "video_id": "X2NMMFJYlo4",
+  "publish_at": "2026-12-18T12:30:00+09:00",
+  "clips": [
+   "pixabay:78199",
+   "pixabay:106734",
+   "pixabay:205715",
+   "pixabay:110224",
+   "pixabay:105833",
+   "pixabay:200621",
+   "pixabay:111250"
+  ],
+  "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-17T16:52+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 오는 날 강아지와 크리스마스 산책 ❄️",
+  "file": "20261217_1652_evening_play.mp4",
+  "video_id": "NcRyCswEzl4",
+  "play": {
+   "seed": 493950,
+   "cast": 44,
+   "time": "night",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-18T18:00:00+09:00",
+  "clips": []
  }
 ]
