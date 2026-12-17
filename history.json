@@ -2709,5 +2709,25 @@
    "pixabay:111253"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-18T04:56+09:00",
+  "slot": "morning",
+  "category": "cute",
+  "topic": "카펫에 벌러덩 누워 온몸을 '꿈틀꿈틀' 비비며 지렁이 댄스 추는 강아지의 귀여운 속뜻",
+  "title": "강아지가 카펫에서 지렁이 댄스 추는 이유",
+  "file": "20261218_0456_morning_강아지가_카펫에서_지렁이_댄스_추는_이유.mp4",
+  "video_id": "KNHlcjPwwXI",
+  "publish_at": "2026-12-19T06:30:00+09:00",
+  "clips": [
+   "pixabay:38992",
+   "pixabay:110226",
+   "pixabay:111927",
+   "pixabay:171030",
+   "pixabay:117504",
+   "pixabay:332799",
+   "pixabay:204462"
+  ],
+  "bgm": "game.mp3"
  }
 ]
