@@ -40,9 +40,12 @@ FONT_FILE = BASE / "fonts" / "Pretendard-ExtraBold.otf"  # 프로젝트 내장 �
 FONT_NAME = "Pretendard ExtraBold"  # 기본 패밀리명(nameID 1) — Linux fontconfig는 "Pretendard"로 못 찾아 □로 깨짐
 DEFAULT_VOICE = "ko-KR-SunHiNeural"  # 남성: ko-KR-InJoonNeural
 PAUSE_SEC = 0.35   # 문장 사이 여백
-XFADE = 0.6        # 장면 전환 길이
+XFADE = 0.35       # 장면 전환 길이 (12/18: 0.6 → 0.35, 쇼츠는 짧고 빠른 전환)
+TRANSITIONS = ["smoothleft", "fade", "smoothup", "zoomin", "smoothright"]  # 장면마다 돌아가며 (휙 효과음과 같이)
+PUNCH_SEC = 3.4    # 이보다 긴 장면은 중간에 한 번 확 당겨 찍은 듯 확대(펀치 인) — 한 화면이 오래 멈춰 보이지 않게
 BGM_DIR = BASE / "bgm"
-BGM_VOLUME = 0.12
+BGM_VOLUME = 0.22  # 목소리 나올 땐 자동으로 줄어듦(덕킹) → 쉬는 구간엔 음악이 살아남
+LOUDNESS = "loudnorm=I=-14:TP=-1.5:LRA=11"  # 쇼츠 표준 음량 (영상마다 소리 크기 일정하게)
 COUNTDOWN = 3      # 퀴즈 문제 뒤 무음 카운트다운(초)
 GOLD = "&H55D7FF&"
 FALLBACK_SCENES = ["dog running park", "dog walking leash street", "dog sleeping sofa", "dog playing ball grass",
@@ -191,7 +194,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         lines.append(f"Dialogue: 2,{t0},{t1},Shape,,0,0,0,,{{\\an8\\pos(540,{y})\\1c&H55D7FF&{fad}\\p1}}"
                      "m 0 0 l 56 0 56 5 0 5{\\p0}")  # 금색 짧은 강조선
         y += 30
-        lines.append(f"Dialogue: 2,{t0},{t1},Title,,0,0,0,,{{\\an8\\move(540,{y - 14},540,{y},0,450)\\blur2{fad}}}"
+        lines.append(f"Dialogue: 2,{t0},{t1},Title,,0,0,0,,{{\\an8\\move(540,{y - 14},540,{y},0,450)\\blur2{fad}"
+                     "\\fscx135\\fscy135\\t(0,260,\\fscx96\\fscy96)\\t(260,380,\\fscx100\\fscy100)}"  # 첫 화면 훅: 뽁 튀어나옴
                      f"{ass_escape(title)}")
     hide, low = set(), {}
     if quiz:
@@ -218,21 +222,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def make_bg_clip(src: str | None, length: float, out: Path, idx: int):
     """1080x1920, 약간 확대 후 천천히 패닝 + 어둡게 + 비네팅."""
     # 시네마틱 톤: 살짝 S커브 대비 + 따뜻한 하이라이트/차가운 그림자 + 은은한 필름 그레인 + 비네팅
-    look = ("eq=brightness=-0.03:saturation=1.12:contrast=1.06,"
+    look = ("eq=brightness=0.01:saturation=1.12:contrast=1.06,"
             "curves=all='0/0.02 0.25/0.21 0.5/0.5 0.75/0.79 1/0.98',"
             "colorbalance=rs=-0.03:bs=0.04:rh=0.04:bh=-0.03,"
-            "vignette=PI/5,noise=alls=4:allf=t,fps=30,format=yuv420p")
+            "unsharp=5:5:0.45:5:5:0,vignette=PI/6,fps=30,setsar=1,format=yuv420p")  # 12/18 그레인 → 살짝 선명
     if src:
         sx, sy = int(W * 1.12) // 2 * 2, int(H * 1.12) // 2 * 2
         base = f"scale={sx}:{sy}:force_original_aspect_ratio=increase:flags=lanczos,crop={sx}:{sy}"
-        if idx % 3 == 2:
-            # 천천히 줌인 (Ken Burns)
-            z = f"(1+0.10*t/{length:.3f})"
-            vf = (f"{base},scale=w='trunc({sx}*{z}/2)*2':h='trunc({sy}*{z}/2)*2':eval=frame:flags=bicubic,"
-                  f"crop={W}:{H},{look}")
-        else:
-            dx = f"(iw-{W})*t/{length:.3f}" if idx % 3 == 0 else f"(iw-{W})*(1-t/{length:.3f})"
-            vf = f"{base},crop={W}:{H}:x='{dx}':y='(ih-{H})/2',{look}"
+        z = f"(1+0.10*t/{length:.3f})" if idx % 3 == 2 else "1"  # 천천히 줌인 (Ken Burns)
+        if length > PUNCH_SEC:  # 긴 장면은 가운데쯤 한 번 확 당겨 찍은 듯 (펀치 인)
+            z = f"{z}*if(gte(t,{length * 0.5:.3f}),1.08,1)"
+        dx = {0: f"(iw-{W})*t/{length:.3f}", 1: f"(iw-{W})*(1-t/{length:.3f})"}.get(idx % 3, f"(iw-{W})/2")
+        vf = (f"{base},scale=w='trunc({sx}*{z}/2)*2':h='trunc({sy}*{z}/2)*2':eval=frame:flags=bicubic,"
+              f"crop={W}:{H}:x='{dx}':y='(ih-{H})/2',{look}")
         cmd = [FFMPEG, "-y", "-stream_loop", "-1", "-i", src, "-t", f"{length:.3f}", "-an", "-vf", vf]
     else:
         c0, c1 = GRADIENTS[idx % len(GRADIENTS)]
@@ -258,7 +260,7 @@ def fetch_good_clip(query: str, used: set, min_sec: float, tries: int = 4, conte
         src = fetch_clip(query, used, min_sec=min_sec, context=context, breed=breed)
         if not src:
             break
-        if clip_luma(src) >= 45:
+        if clip_luma(src) >= 55:  # 12/18 45 → 55 (검은 털 클로즈업이 화면 대부분을 까맣게 덮던 것)
             return src
         fallback = fallback or src
     return fallback
@@ -273,7 +275,8 @@ def join_with_xfade(clips: list[Path], durs: list[float], out: Path):
     for i in range(1, len(clips)):
         offset += durs[i - 1]
         tag = f"[x{i}]"
-        graph.append(f"{prev}[{i}:v]xfade=transition=fade:duration={XFADE}:offset={offset:.3f}{tag}")
+        kind = TRANSITIONS[(i - 1) % len(TRANSITIONS)]
+        graph.append(f"{prev}[{i}:v]xfade=transition={kind}:duration={XFADE}:offset={offset:.3f}{tag}")
         prev = tag
     run([FFMPEG, "-y", *inputs, "-filter_complex", ";".join(graph), "-map", prev,
          "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-pix_fmt", "yuv420p", str(out)])
@@ -366,19 +369,27 @@ def insert_gaps(tmp: Path, timeline, durs, total, gaps: dict[int, float]):
     return shifted, [d + gaps.get(i, 0) for i, d in enumerate(durs)], total + sum(gaps.values())
 
 
-def make_sfx(ticks: list[float], dings: list[float], total: float, out: Path):
-    """카운트다운 째깍 + 정답 딩동 효과음 트랙 (합성음이라 저작권 걱정 없음)."""
+SFX_WHOOSH = ("anoisesrc=d=0.42:c=pink:a=0.5:r=44100,highpass=f=500,lowpass=f=6000,"
+              "afade=t=in:d=0.22:curve=exp,afade=t=out:st=0.22:d=0.2,volume=0.30")  # 전환 휙 (분홍 잡음)
+SFX_POP = "aevalsrc='0.45*sin(2*PI*(420+2600*t)*t)*exp(-28*t)':s=44100:d=0.16"  # 첫 제목 뽁
+
+
+def make_sfx(ticks: list[float], dings: list[float], total: float, out: Path,
+             whooshes: list[float] = (), pops: list[float] = ()):
+    """카운트다운 째깍 + 정답 딩동 + 전환 휙 + 제목 뽁 효과음 트랙 (전부 합성음이라 저작권 걱정 없음)."""
     srcs = [("aevalsrc='0.3*sin(2*PI*1500*t)*exp(-35*t)':s=44100:d=0.15", ticks),
-            ("aevalsrc='0.32*sin(2*PI*if(lt(t,0.13),880,1320)*t)*exp(-4*t)':s=44100:d=0.9", dings)]
+            ("aevalsrc='0.32*sin(2*PI*if(lt(t,0.13),880,1320)*t)*exp(-4*t)':s=44100:d=0.9", dings),
+            (SFX_WHOOSH, whooshes), (SFX_POP, pops)]
+    srcs = [(src, times) for src, times in srcs if times]
     graph, mix = [], ""
     for si, (src, times) in enumerate(srcs):
         outs = "".join(f"[s{si}_{k}]" for k in range(len(times)))
         graph.append(f"{src},aformat=channel_layouts=stereo,asplit={len(times)}{outs}")
         for k, t in enumerate(times):
-            ms = round(t * 1000)
+            ms = max(0, round(t * 1000))
             graph.append(f"[s{si}_{k}]adelay={ms}|{ms}[d{si}_{k}]")
             mix += f"[d{si}_{k}]"
-    n = len(ticks) + len(dings)
+    n = sum(len(times) for _, times in srcs)
     # 길이 제한을 두 겹으로 (무한 apad는 디스크를 다 채운 적 있음)
     graph.append(f"{mix}amix=inputs={n}:normalize=0,apad=whole_dur={total:.3f}[a]")
     run([FFMPEG, "-y", "-filter_complex", ";".join(graph), "-map", "[a]", "-ar", "44100", "-t", f"{total:.3f}", str(out)])
@@ -410,14 +421,15 @@ def make_shorts(script: str, out_path, title: str = "", voice: str = DEFAULT_VOI
                 report("voice", "성우 섭외 실패… 기본 음성(edge-tts)으로 대신 녹음해요", "pd", kind="error")
         if timeline is None:
             timeline, durs, total = narrate_edge(sentences, voice, tmp)
+        ticks, dings = [], []
         if quiz:  # 뜸 문장 뒤에 카운트다운 무음 → 카운트다운 시작·정답 공개 시각 계산
             timeline, durs, total = insert_gaps(tmp, timeline, durs, total, {q["at"] + 1: COUNTDOWN for q in quiz})
             for q in quiz:
                 q["count_at"] = timeline[q["at"] + 1][1]
                 s0, _, words = timeline[q["at"] + 2]   # "정답은, ○○!" — 두 번째 단어(정답)가 들릴 때 공개
                 q["reveal_at"] = s0 + (words[1][0] if len(words) > 1 else words[0][0] if words else 0)
-            make_sfx([q["count_at"] + k for q in quiz for k in range(COUNTDOWN)], [q["reveal_at"] for q in quiz],
-                     total, tmp / "sfx.wav")
+            ticks = [q["count_at"] + k for q in quiz for k in range(COUNTDOWN)]
+            dings = [q["reveal_at"] for q in quiz]
 
         # 2) 배경 영상 — 이어지는 문장이 같은 장면이면 한 클립으로 (컷이 덜 산만하게)
         groups = []
@@ -444,6 +456,9 @@ def make_shorts(script: str, out_path, title: str = "", voice: str = DEFAULT_VOI
             clips.append(clip)
         report("edit", "장면 이어 붙이는 중 (부드러운 전환 효과)", "ffmpeg", stage="edit")
         join_with_xfade(clips, gdurs, tmp / "bg.mp4")
+        # 효과음: 장면 전환마다 휙(전환 가운데쯤) + 첫 제목 뽁 (+ 퀴즈 째깍 · 딩동)
+        cuts = [sum(gdurs[:i + 1]) for i in range(len(gdurs) - 1)]
+        make_sfx(ticks, dings, total, tmp / "sfx.wav", whooshes=[c - 0.05 for c in cuts], pops=[0.02])
         report("edit", "자막 입히고 최종 렌더링 들어갑니다 🎞", "ffmpeg")
 
         # 3) 자막 + 음악(+ 퀴즈 효과음) 합성
@@ -453,17 +468,21 @@ def make_shorts(script: str, out_path, title: str = "", voice: str = DEFAULT_VOI
         bgm = pick_bgm(bgm_mood)
         cmd = [FFMPEG, "-y", "-i", "bg.mp4", "-i", "voice.wav"]
         vgraph = "[0:v]ass=subs.ass:fontsdir=fonts[v]"
-        pre, mix = "", ["[1:a]"]
+        cmd += ["-i", "sfx.wav"]
+        st = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo"
+        # 목소리: 저음 웅웅거림 정리 + 살짝 압축(작은 소리 · 큰 소리 차이를 줄여 또렷하게)
+        agraph = (f"[1:a]{st},highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2[vo];"
+                  f"[2:a]{st}[fx];")
+        mix = ["[vo]", "[fx]"]
         if bgm:
             cmd += ["-stream_loop", "-1", "-i", str(bgm)]
-            pre = f"[2:a]volume={BGM_VOLUME},afade=t=in:d=1,afade=t=out:st={max(0, total - 2):.2f}:d=2[m];"
-            mix.append("[m]")
-            print(f"  🎵 BGM: {bgm.name}")
-        if quiz:
-            cmd += ["-i", "sfx.wav"]
-            mix.append(f"[{len(mix) + 1}:a]")
-        agraph = pre + "".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[a]" if len(mix) > 1 \
-            else "[1:a]anull[a]"
+            # 음악 덕킹: 목소리가 나오는 동안 음악이 알아서 작아졌다가 쉬는 틈에 다시 커짐
+            agraph += (f"[vo]asplit=2[v1][sc];[3:a]{st},volume={BGM_VOLUME},afade=t=in:d=1,"
+                       f"afade=t=out:st={max(0, total - 2):.2f}:d=2[m0];"
+                       "[m0][sc]sidechaincompress=threshold=0.02:ratio=8:attack=60:release=600[m];")
+            mix = ["[v1]", "[fx]", "[m]"]
+            print(f"  🎵 BGM: {bgm.name} (목소리 나올 때 자동으로 작아짐)")
+        agraph += "".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0,{LOUDNESS},aresample=44100[a]"
         cmd += ["-filter_complex", f"{vgraph};{agraph}", "-map", "[v]", "-map", "[a]",
                 "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-tune", "film", "-pix_fmt", "yuv420p", "-r", str(FPS),
                 "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out_path)]
