@@ -2771,5 +2771,25 @@
   ],
   "bgm": "game.mp3",
   "style": "handwritten_diary"
+ },
+ {
+  "date": "2026-12-19T01:55+09:00",
+  "slot": "night",
+  "category": "breed",
+  "topic": "소시지처럼 짧은 다리에 긴 몸을 가진 닥스훈트가 원래 무시무시한 오소리를 잡던 '전문 사냥꾼'이었다는 놀라운 반전",
+  "title": "닥스훈트의 귀여운 몸에 숨겨진 비밀",
+  "file": "20261219_0155_night_닥스훈트의_귀여운_몸에_숨겨진_비밀.mp4",
+  "video_id": "vS6U-POrSw4",
+  "publish_at": "2026-12-19T21:00:00+09:00",
+  "clips": [
+   "pixabay:260914",
+   "pixabay:260913",
+   "pixabay:26314",
+   "pixabay:26315",
+   "pixabay-img:7632177",
+   "pixabay-img:3218503"
+  ],
+  "bgm": "game.mp3",
+  "style": "mood_cinema"
  }
 ]
