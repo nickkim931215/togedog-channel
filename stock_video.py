@@ -109,7 +109,11 @@ OTHER_ANIMAL_WORDS = {"cat", "cats", "kitten", "kitty", "deer", "fox", "meerkat"
                       "猫", "ねこ", "ネコ", "鹿", "狐", "キツネ", "katze", "kätzchen", "hirsch", "reh", "fuchs",
                       "erdmännchen", "wolf", "gato", "gatito", "ciervo", "zorro", "suricata", "chat", "chaton",
                       "cerf", "renard", "suricate", "gatto", "cervo", "volpe", "suricato", "veado", "raposa",
-                      "kat", "hert", "vos", "stokstaartje"}
+                      "kat", "hert", "vos", "stokstaartje",
+                      # 12/04~12/11 새어 나온 것들 · 비슷한 것 (영어 태그 기준)
+                      "primate", "lemur", "rodent", "pigeon", "dove", "duck", "swan", "goose", "waterfowl", "seal",
+                      "otter", "chicken", "hen", "alpaca", "llama", "camel", "elephant", "giraffe", "zebra", "fish",
+                      "turtle", "frog", "insect", "butterfly", "lobo", "loup", "lupo", "鳩", "늑대", "비둘기"}
 
 
 def _is_dog(h) -> bool:
@@ -126,6 +130,53 @@ def _other_animal(h) -> bool:
     if words & DOG_WORDS:
         return False
     return bool(words & OTHER_ANIMAL_WORDS)
+
+
+_EN_TAGS: dict[tuple[str, int], str | None] = {}
+
+
+def _en_ok(h, kind: str = "video") -> bool:
+    """다른 언어로 찾은 후보는 태그도 그 언어로 와서 다른 동물을 놓침 (12/04~12/11 늑대 · 사슴 · 비둘기 · 바다사자가
+    lobo · loup · 鳩 같은 태그로 통과) → 영어 태그를 다시 받아 확인. 확인 못 하면 안전하게 탈락."""
+    lang = h.get("_lang", "en")
+    if lang == "en":
+        return not _other_animal(h)
+    k = (kind, h["id"])
+    if k not in _EN_TAGS:
+        url = "https://pixabay.com/api/videos/" if kind == "video" else "https://pixabay.com/api/"
+        tags = None
+        for wait in (0, 5, 20):
+            time.sleep(wait)
+            try:
+                r = requests.get(url, params={"key": os.environ["PIXABAY_API_KEY"], "id": h["id"]}, timeout=20)
+                if r.status_code == 429:
+                    continue
+                r.raise_for_status()
+                hits = r.json().get("hits", [])
+                tags = hits[0].get("tags", "") if hits else None
+                break
+            except (requests.RequestException, ValueError, KeyError):
+                continue
+        _EN_TAGS[k] = tags
+    tags = _EN_TAGS[k]
+    if tags is None:
+        print(f"    (영상 {h['id']} 영어 태그 확인 실패 → 제외)")
+        return False
+    if _other_animal({"tags": tags}):
+        print(f"    🚫 다른 동물이라 제외 ({lang} 검색 · {tags[:50]})")
+        return False
+    return True
+
+
+def _dog_safe(items: list, n: int, get=lambda x: x, kind: str = "video") -> list:
+    """앞에서부터 다른 동물이 아닌 것만 n개 (영어 태그 확인은 필요한 만큼만)."""
+    out = []
+    for x in items:
+        if len(out) >= n:
+            break
+        if _en_ok(get(x), kind):
+            out.append(x)
+    return out
 
 
 def _norm(w: str) -> str:
@@ -160,6 +211,8 @@ def _pixabay_cands(query, used, min_sec, key, strict=True, lang="en", subjects=(
     recent = _recent_ids()
     hits = [h for h in r.json().get("hits", [])
             if ("pixabay", h["id"]) not in used and f"pixabay:{h['id']}" not in recent]
+    for h in hits:
+        h["_lang"] = lang
 
     if lang == "en":
         qwords = [_norm(w) for w in query.split() if len(w) > 2]
@@ -342,7 +395,7 @@ def _pixabay_pick(tries: list[tuple[str, bool]], used, min_sec, key, context: st
     variants = _variants(tries[0][0], context) if judging else []
     if variants:
         extra = random.sample(variants, min(VARIANT_PICK, len(variants)))
-        pool = _mixed_pool(tries[0][0], extra, used, min_sec, key)[:JUDGE_MAX]
+        pool = _dog_safe(_mixed_pool(tries[0][0], extra, used, min_sec, key), JUDGE_MAX, lambda c: c[3])
         if pool:
             idx, alt = _judge(pool, tries[0][0], context)
             judged += 1
@@ -509,6 +562,7 @@ def _breed_hits(kind: str, breed: str, used, key, allow_recent: bool, lang="en",
     recent = set() if allow_recent else _recent_ids()
     out = []
     for h in r.json().get("hits", []):
+        h["_lang"] = lang
         raw = h.get("tags", "").lower()
         tags = _tag_words(raw)
         if (tag, h["id"]) in used or f"{tag}:{h['id']}" in recent or tags & SKIP_TAGS:
@@ -579,9 +633,10 @@ def _breed_clip(breed: str, used, min_sec, key, context: str) -> str | None:
                     if (kind, h["id"]) not in rejected]
             if kind == "video":
                 hits = [h for h in hits if _best_file(h)]
+            hits = _dog_safe(hits, JUDGE_MAX, kind=kind)
             if not hits:
                 continue
-            pool = [(0, 0, 0, h, _best_file(h) if kind == "video" else None) for h in hits[:JUDGE_MAX]]
+            pool = [(0, 0, 0, h, _best_file(h) if kind == "video" else None) for h in hits]
             idx, _ = _judge(pool, q, ctx) if judging else (None, "")
             if idx == -1:
                 rejected.update((kind, c[3]["id"]) for c in pool)
@@ -609,7 +664,6 @@ def _breed_clip(breed: str, used, min_sec, key, context: str) -> str | None:
 def _any_dog_clip(used, min_sec, key) -> str | None:
     """마지막 안전망 — 장면에 맞는 영상이 하나도 없어도 빈 화면 대신 강아지가 나오는 아무 영상 · 사진(일러스트 포함).
     판단 없이, 최근에 쓴 것도 허용. (11/23 사장님: 닥스훈트 영상이 빈 화면으로 나옴 → 무조건 강아지 화면)"""
-    dog = {"dog", "dogs", "puppy", "puppies", "pet", "canine", "hound", "terrier"}
     for q in ("dog", "puppy", "cute dog", "dog walking"):
         for vtype in ("film", "all"):
             r = requests.get("https://pixabay.com/api/videos/", timeout=20,
@@ -618,7 +672,7 @@ def _any_dog_clip(used, min_sec, key) -> str | None:
             r.raise_for_status()
             hits = [h for h in r.json().get("hits", [])
                     if ("pixabay", h["id"]) not in used and _best_file(h)
-                    and _tag_words(h.get("tags", "").lower()) & dog
+                    and _is_dog(h)
                     and not _tag_words(h.get("tags", "").lower()) & SKIP_TAGS]
             hits.sort(key=lambda h: h.get("duration", 0) >= min_sec, reverse=True)
             top = hits[:15]
@@ -637,7 +691,7 @@ def _any_dog_clip(used, min_sec, key) -> str | None:
         r.raise_for_status()
         hits = [h for h in r.json().get("hits", [])
                 if ("pixabay-img", h["id"]) not in used
-                and _tag_words(h.get("tags", "").lower()) & dog]
+                and _is_dog(h)]
         if hits:
             h = random.choice(hits[:20])
             used.add(("pixabay-img", h["id"]))
