@@ -19,6 +19,7 @@ import edge_tts
 
 from office import report
 from settings import BASE
+from styles import CAP_ANIM, DEFAULT as DEFAULT_STYLE, SFX, STYLES, pick_style
 from stock_video import detect_breed, fetch_clip
 
 W, H = 1080, 1920
@@ -36,12 +37,12 @@ def _ffmpeg() -> str:
 
 
 FFMPEG = _ffmpeg()
-FONT_FILE = BASE / "fonts" / "Pretendard-ExtraBold.otf"  # 프로젝트 내장 한글 폰트 (OFL, 어느 OS든 동일)
-FONT_NAME = "Pretendard ExtraBold"  # 기본 패밀리명(nameID 1) — Linux fontconfig는 "Pretendard"로 못 찾아 □로 깨짐
+# 글꼴은 스타일마다 fonts/ 의 OFL 무료 글꼴 (styles.py). ASS 에는 기본 패밀리명(nameID 1)을 써야 Linux 에서 □로 안 깨짐
 DEFAULT_VOICE = "ko-KR-SunHiNeural"  # 남성: ko-KR-InJoonNeural
 PAUSE_SEC = 0.35   # 문장 사이 여백
-XFADE = 0.35       # 장면 전환 길이 (12/18: 0.6 → 0.35, 쇼츠는 짧고 빠른 전환)
-TRANSITIONS = ["smoothleft", "fade", "smoothup", "zoomin", "smoothright"]  # 장면마다 돌아가며 (휙 효과음과 같이)
+# 전환 종류 · 길이 · 효과음 · 글꼴 · 자막 · 색감은 영상마다 styles.py 의 6가지 중 하나 (ST)
+ST = STYLES[DEFAULT_STYLE]
+LAST_STYLE = ""  # 이번 영상에 쓴 스타일 → autopilot이 history에 기록 (최근 3편과 겹치지 않게)
 PUNCH_SEC = 3.4    # 이보다 긴 장면은 중간에 한 번 확 당겨 찍은 듯 확대(펀치 인) — 한 화면이 오래 멈춰 보이지 않게
 BGM_DIR = BASE / "bgm"
 BGM_VOLUME = 0.22  # 목소리 나올 땐 자동으로 줄어듦(덕킹) → 쉬는 구간엔 음악이 살아남
@@ -160,6 +161,8 @@ def quiz_events(quiz: list[dict], timeline) -> tuple[list[str], set, dict]:
 def build_ass(title: str, timeline, total: float, label: str = "", quiz: list[dict] | None = None) -> str:
     """timeline: [(sentence_start, sentence_end, words)] — words는 문장 기준 상대시간.
     상단 제목: 은은한 위쪽 그림자 + 금색 카테고리 라벨 + 짧은 강조선 + 부드러운 그림자 제목 (박스 없이)."""
+    c, t = ST["cap"], ST["title"]
+    font = ST["font_name"]
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -169,14 +172,14 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT_NAME},100,&H0055D7FF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,1,8,5,5,80,80,0,1
-Style: Title,{FONT_NAME},70,&H00FFFFFF,&H00FFFFFF,&H64000000,&H00000000,0,0,0,0,100,100,-1,0,1,3,0,8,100,100,0,1
-Style: Label,{FONT_NAME},34,&H0055D7FF,&H00FFFFFF,&H80000000,&H00000000,0,0,0,0,100,100,6,0,1,1,0,8,100,100,0,1
-Style: Shape,{FONT_NAME},10,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-Style: Card,{FONT_NAME},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,7,4,8,70,70,0,1
-Style: QNum,{FONT_NAME},60,&H0055D7FF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,4,0,1,5,2,8,90,90,0,1
-Style: Count,{FONT_NAME},300,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,1,12,6,5,40,40,0,1
-Style: Ans,{FONT_NAME},140,&H0055D7FF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,1,10,6,5,40,40,0,1
+Style: Cap,{font},{c["size"]},{c["hi"]},{c["base"]},{c["line"]},{c["back"]},0,0,0,0,100,100,0,0,{c["bs"]},{c["outline"]},{c["shadow"]},5,80,80,0,1
+Style: Title,{font},{t["size"]},{t["color"]},&H00FFFFFF,{t["line"]},&H00000000,0,0,0,0,100,100,-1,0,{t["bs"]},{t["outline"]},0,8,100,100,0,1
+Style: Label,{font},34,{t["accent"]},&H00FFFFFF,&H80000000,&H00000000,0,0,0,0,100,100,6,0,1,1,0,8,100,100,0,1
+Style: Shape,{font},10,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Card,{font},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,7,4,8,70,70,0,1
+Style: QNum,{font},60,&H0055D7FF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,4,0,1,5,2,8,90,90,0,1
+Style: Count,{font},300,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,1,12,6,5,40,40,0,1
+Style: Ans,{font},140,&H0055D7FF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,1,10,6,5,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -184,18 +187,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = []
     if title:
         t0, t1, fad = ass_time(0), ass_time(total), "\\fad(400,300)"
-        # 위쪽만 살짝 어둡게 (밝은 배경에서도 제목이 읽히게)
-        lines.append(f"Dialogue: 0,{t0},{t1},Shape,,0,0,0,,{{\\an7\\pos(0,0)\\1a&H70&\\blur90{fad}\\p1}}"
-                     f"m -100 -100 l {W + 100} -100 {W + 100} 560 -100 560{{\\p0}}")
-        y = 250
+        if t["shade"]:  # 위쪽만 살짝 어둡게 (밝은 배경에서도 제목이 읽히게)
+            lines.append(f"Dialogue: 0,{t0},{t1},Shape,,0,0,0,,{{\\an7\\pos(0,0)\\1a&H70&\\blur90{fad}\\p1}}"
+                         f"m -100 -100 l {W + 100} -100 {W + 100} 560 -100 560{{\\p0}}")
+        y = 250 + ST.get("letterbox", 0) // 3
         if label:
             lines.append(f"Dialogue: 2,{t0},{t1},Label,,0,0,0,,{{\\an8\\pos(540,{y}){fad}}}{ass_escape(label)}")
             y += 56
-        lines.append(f"Dialogue: 2,{t0},{t1},Shape,,0,0,0,,{{\\an8\\pos(540,{y})\\1c&H55D7FF&{fad}\\p1}}"
-                     "m 0 0 l 56 0 56 5 0 5{\\p0}")  # 금색 짧은 강조선
-        y += 30
-        lines.append(f"Dialogue: 2,{t0},{t1},Title,,0,0,0,,{{\\an8\\move(540,{y - 14},540,{y},0,450)\\blur2{fad}"
-                     "\\fscx135\\fscy135\\t(0,260,\\fscx96\\fscy96)\\t(260,380,\\fscx100\\fscy100)}"  # 첫 화면 훅: 뽁 튀어나옴
+        lines.append(f"Dialogue: 2,{t0},{t1},Shape,,0,0,0,,{{\\an8\\pos(540,{y})\\1c{t['accent']}&{fad}\\p1}}"
+                     "m 0 0 l 56 0 56 5 0 5{\\p0}")  # 짧은 강조선 (스타일 색)
+        y += 30 + (t["outline"] if t["bs"] == 3 else 0)  # 제목 띠(상자)는 여백만큼 아래로
+        # 첫 화면 훅: 통통 튀는 스타일은 크게 뽁 튀어나옴, 조용한 스타일은 스르르
+        pop = "\\fscx135\\fscy135\\t(0,260,\\fscx96\\fscy96)\\t(260,380,\\fscx100\\fscy100)" if t["pop"] else ""
+        lines.append(f"Dialogue: 2,{t0},{t1},Title,,0,0,0,,{{\\an8\\move(540,{y - 14},540,{y},0,450)\\blur2{fad}{pop}}}"
                      f"{ass_escape(title)}")
     hide, low = set(), {}
     if quiz:
@@ -204,7 +208,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for si, (s_start, s_end, words) in enumerate(timeline):
         if si in hide:
             continue
-        chunks = chunk_words(words)
+        chunks = chunk_words(words, c["chars"], c["words"])
         for ci, chunk in enumerate(chunks):
             c_start = s_start + chunk[0][0]
             c_end = s_start + chunks[ci + 1][0][0] if ci + 1 < len(chunks) else s_end - 0.05
@@ -213,7 +217,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 nxt = chunk[wi + 1][0] if wi + 1 < len(chunk) else w_start + w_dur
                 k = max(1, round((nxt - w_start) * 100))
                 parts.append(f"{{\\k{k}}}{ass_escape(text)}")
-            anim = f"{{\\an5\\pos(540,{low.get(si, 1080)})\\fad(60,40)\\fscx82\\fscy82\\t(0,140,\\fscx100\\fscy100)}}"
+            y = low.get(si, c["y"])
+            anim = "{\\an5" + CAP_ANIM[c["anim"]].format(y=y, y2=y + 36) + "}"  # 자막 등장 효과도 스타일마다
             lines.append(f"Dialogue: 0,{ass_time(c_start)},{ass_time(c_end)},Cap,,0,0,0,,{anim}{' '.join(parts)}")
     return head + "\n".join(lines) + "\n"
 
@@ -222,16 +227,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def make_bg_clip(src: str | None, length: float, out: Path, idx: int):
     """1080x1920, 약간 확대 후 천천히 패닝 + 어둡게 + 비네팅."""
     # 시네마틱 톤: 살짝 S커브 대비 + 따뜻한 하이라이트/차가운 그림자 + 은은한 필름 그레인 + 비네팅
-    look = ("eq=brightness=0.01:saturation=1.12:contrast=1.06,"
-            "curves=all='0/0.02 0.25/0.21 0.5/0.5 0.75/0.79 1/0.98',"
-            "colorbalance=rs=-0.03:bs=0.04:rh=0.04:bh=-0.03,"
-            "unsharp=5:5:0.45:5:5:0,vignette=PI/6,fps=30,setsar=1,format=yuv420p")  # 12/18 그레인 → 살짝 선명
+    look = f"{ST['look']},fps=30,setsar=1,format=yuv420p"  # 색감은 스타일마다 (12/18 그레인은 뺌 — 재압축 때 뭉개짐)
     if src:
         sx, sy = int(W * 1.12) // 2 * 2, int(H * 1.12) // 2 * 2
         base = f"scale={sx}:{sy}:force_original_aspect_ratio=increase:flags=lanczos,crop={sx}:{sy}"
         z = f"(1+0.10*t/{length:.3f})" if idx % 3 == 2 else "1"  # 천천히 줌인 (Ken Burns)
-        if length > PUNCH_SEC:  # 긴 장면은 가운데쯤 한 번 확 당겨 찍은 듯 (펀치 인)
-            z = f"{z}*if(gte(t,{length * 0.5:.3f}),1.08,1)"
+        if ST["punch"] and length > PUNCH_SEC:  # 긴 장면은 가운데쯤 한 번 확 당겨 찍은 듯 (펀치 인)
+            z = f"{z}*if(gte(t,{length * 0.5:.3f}),{ST['punch']},1)"
         dx = {0: f"(iw-{W})*t/{length:.3f}", 1: f"(iw-{W})*(1-t/{length:.3f})"}.get(idx % 3, f"(iw-{W})/2")
         vf = (f"{base},scale=w='trunc({sx}*{z}/2)*2':h='trunc({sy}*{z}/2)*2':eval=frame:flags=bicubic,"
               f"crop={W}:{H}:x='{dx}':y='(ih-{H})/2',{look}")
@@ -275,8 +277,8 @@ def join_with_xfade(clips: list[Path], durs: list[float], out: Path):
     for i in range(1, len(clips)):
         offset += durs[i - 1]
         tag = f"[x{i}]"
-        kind = TRANSITIONS[(i - 1) % len(TRANSITIONS)]
-        graph.append(f"{prev}[{i}:v]xfade=transition={kind}:duration={XFADE}:offset={offset:.3f}{tag}")
+        kind = ST["transitions"][(i - 1) % len(ST["transitions"])]
+        graph.append(f"{prev}[{i}:v]xfade=transition={kind}:duration={ST['xfade']}:offset={offset:.3f}{tag}")
         prev = tag
     run([FFMPEG, "-y", *inputs, "-filter_complex", ";".join(graph), "-map", prev,
          "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-pix_fmt", "yuv420p", str(out)])
@@ -369,17 +371,13 @@ def insert_gaps(tmp: Path, timeline, durs, total, gaps: dict[int, float]):
     return shifted, [d + gaps.get(i, 0) for i, d in enumerate(durs)], total + sum(gaps.values())
 
 
-SFX_WHOOSH = ("anoisesrc=d=0.42:c=pink:a=0.5:r=44100,highpass=f=500,lowpass=f=6000,"
-              "afade=t=in:d=0.22:curve=exp,afade=t=out:st=0.22:d=0.2,volume=0.30")  # 전환 휙 (분홍 잡음)
-SFX_POP = "aevalsrc='0.45*sin(2*PI*(420+2600*t)*t)*exp(-28*t)':s=44100:d=0.16"  # 첫 제목 뽁
-
-
 def make_sfx(ticks: list[float], dings: list[float], total: float, out: Path,
-             whooshes: list[float] = (), pops: list[float] = ()):
-    """카운트다운 째깍 + 정답 딩동 + 전환 휙 + 제목 뽁 효과음 트랙 (전부 합성음이라 저작권 걱정 없음)."""
+             cuts: list[float] = (), title: list[float] = ()):
+    """카운트다운 째깍 + 정답 딩동 + 장면 전환 소리 + 첫 제목 소리 트랙 (전부 합성음이라 저작권 걱정 없음).
+    전환 · 제목 소리 종류는 스타일마다 (휙 · 뽁 · 뿅 · 틱 · 사락 · 띵)."""
     srcs = [("aevalsrc='0.3*sin(2*PI*1500*t)*exp(-35*t)':s=44100:d=0.15", ticks),
             ("aevalsrc='0.32*sin(2*PI*if(lt(t,0.13),880,1320)*t)*exp(-4*t)':s=44100:d=0.9", dings),
-            (SFX_WHOOSH, whooshes), (SFX_POP, pops)]
+            (SFX[ST["cut_sfx"]], cuts), (SFX[ST["title_sfx"]], title)]
     srcs = [(src, times) for src, times in srcs if times]
     graph, mix = [], ""
     for si, (src, times) in enumerate(srcs):
@@ -400,6 +398,10 @@ def make_shorts(script: str, out_path, title: str = "", voice: str = DEFAULT_VOI
                 scenes: list[str] | None = None, tone: str | None = None, label: str = "", bgm_mood: str = "",
                 quiz: list[dict] | None = None) -> Path:
     """quiz: [{n, q, a, at}] — at번째 문장이 문제, 다음이 뜸·정답·풀이 (autopilot.quiz_script)."""
+    global ST, LAST_STYLE
+    LAST_STYLE = pick_style()  # 겉모습(글꼴 · 자막 · 색감 · 전환 · 효과음) 6가지 중 최근 3편과 다른 것
+    ST = STYLES[LAST_STYLE]
+    print(f"  🎨 스타일: {ST['name']} ({LAST_STYLE})")
     sentences = split_sentences(script)
     if quiz and len(sentences) != len(script.splitlines()):
         raise ValueError("퀴즈 대본 문장 안에 문장부호+띄어쓰기가 있어 문장 수가 어긋남")
@@ -443,7 +445,7 @@ def make_shorts(script: str, out_path, title: str = "", voice: str = DEFAULT_VOI
         title_breed = detect_breed(title)  # 견종 이야기면 모든 장면에 그 견종
         report("footage", f"배경 영상 {len(groups)}장면 찾으러 갑니다!", "pixabay", stage="footage", progress=0)
         for gi, (q, idx) in enumerate(groups):
-            length = gdurs[gi] + (XFADE if gi < len(groups) - 1 else 0)
+            length = gdurs[gi] + (ST["xfade"] if gi < len(groups) - 1 else 0)
             scene_text = " ".join(sentences[i] for i in idx)
             src = fetch_good_clip(q, used, min_sec=length, context=f"영상 제목: {title}\n이 장면 문장: {scene_text}",
                                   breed=detect_breed(scene_text) or title_breed)
@@ -458,16 +460,19 @@ def make_shorts(script: str, out_path, title: str = "", voice: str = DEFAULT_VOI
         join_with_xfade(clips, gdurs, tmp / "bg.mp4")
         # 효과음: 장면 전환마다 휙(전환 가운데쯤) + 첫 제목 뽁 (+ 퀴즈 째깍 · 딩동)
         cuts = [sum(gdurs[:i + 1]) for i in range(len(gdurs) - 1)]
-        make_sfx(ticks, dings, total, tmp / "sfx.wav", whooshes=[c - 0.05 for c in cuts], pops=[0.02])
+        make_sfx(ticks, dings, total, tmp / "sfx.wav", cuts=[c - 0.05 for c in cuts], title=[0.02])
         report("edit", "자막 입히고 최종 렌더링 들어갑니다 🎞", "ffmpeg")
 
         # 3) 자막 + 음악(+ 퀴즈 효과음) 합성
         (tmp / "subs.ass").write_text(build_ass(title, timeline, total, label, quiz), encoding="utf-8")
         (tmp / "fonts").mkdir()
-        shutil.copy(FONT_FILE, tmp / "fonts" / FONT_FILE.name)
+        shutil.copy(BASE / "fonts" / ST["font"], tmp / "fonts" / ST["font"])
         bgm = pick_bgm(bgm_mood)
         cmd = [FFMPEG, "-y", "-i", "bg.mp4", "-i", "voice.wav"]
-        vgraph = "[0:v]ass=subs.ass:fontsdir=fonts[v]"
+        bar = ST.get("letterbox", 0)  # 감성 시네마: 위아래 검은 띠
+        lb = (f"drawbox=x=0:y=0:w=iw:h={bar}:color=black:t=fill,drawbox=x=0:y=ih-{bar}:w=iw:h={bar}:color=black:t=fill,"
+              if bar else "")
+        vgraph = f"[0:v]{lb}ass=subs.ass:fontsdir=fonts[v]"
         cmd += ["-i", "sfx.wav"]
         st = "aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo"
         # 목소리: 저음 웅웅거림 정리 + 살짝 압축(작은 소리 · 큰 소리 차이를 줄여 또렷하게)

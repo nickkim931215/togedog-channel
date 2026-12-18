@@ -182,6 +182,8 @@ def finish(record: dict, s: dict, out, upload: bool, privacy: str, publish_at, h
     import shorts_maker
     if shorts_maker.LAST_BGM:
         record["bgm"], shorts_maker.LAST_BGM = shorts_maker.LAST_BGM, ""
+    if shorts_maker.LAST_STYLE:  # 다음 영상이 최근 3편과 다른 겉모습을 고르게
+        record["style"], shorts_maker.LAST_STYLE = shorts_maker.LAST_STYLE, ""
     history.append(record)
     HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=1), encoding="utf-8")
     return record
