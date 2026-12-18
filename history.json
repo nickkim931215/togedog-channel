@@ -2729,5 +2729,47 @@
    "pixabay:204462"
   ],
   "bgm": "game.mp3"
+ },
+ {
+  "date": "2026-12-18T16:10+09:00",
+  "slot": "noon",
+  "category": "walk_tips",
+  "topic": "산책 중 헥헥거리는 강아지에게 차가운 물을 벌컥벌컥 먹이면 절대 안 되는 위험한 이유",
+  "title": "헥헥대는 강아지 찬물 주면 안 되는 이유",
+  "file": "20261218_1610_noon_헥헥대는_강아지_찬물_주면_안_되는_이유.mp4",
+  "video_id": "rt8fPa285Og",
+  "publish_at": "2026-12-19T12:30:00+09:00",
+  "clips": [
+   "pixabay:111923",
+   "pixabay:124097",
+   "pixabay:47312",
+   "pixabay:213195",
+   "pixabay:132660",
+   "pixabay:326873",
+   "pixabay:337296"
+  ],
+  "bgm": "game.mp3",
+  "style": "pop_sticker"
+ },
+ {
+  "date": "2026-12-18T16:14+09:00",
+  "slot": "evening",
+  "category": "behavior",
+  "topic": "산책할 때 신나게 앞서 걷다가도 꼭 뒤돌아 보호자를 '힐끔' 쳐다보는 강아지의 심쿵 속뜻",
+  "title": "산책 중 뒤돌아보는 강아지 속뜻",
+  "file": "20261218_1614_evening_산책_중_뒤돌아보는_강아지_속뜻.mp4",
+  "video_id": "wYDYKRT2UlQ",
+  "publish_at": "2026-12-19T18:00:00+09:00",
+  "clips": [
+   "pixabay:248790",
+   "pixabay:170811",
+   "pixabay:98818",
+   "pixabay:77832",
+   "pixabay:203929",
+   "pixabay:77640",
+   "pixabay:124"
+  ],
+  "bgm": "game.mp3",
+  "style": "handwritten_diary"
  }
 ]
