@@ -2791,5 +2791,27 @@
   ],
   "bgm": "game.mp3",
   "style": "mood_cinema"
+ },
+ {
+  "date": "2026-12-19T05:00+09:00",
+  "slot": "morning",
+  "category": "cute",
+  "topic": "응가할 때 민망할 정도로 보호자 눈을 뚫어져라 쳐다보는 강아지의 치명적으로 귀여운 속뜻",
+  "title": "응가할 때 쳐다보는 심쿵한 이유",
+  "file": "20261219_0500_morning_응가할_때_쳐다보는_심쿵한_이유.mp4",
+  "video_id": "yUbeLF-LJb8",
+  "publish_at": "2026-12-20T06:30:00+09:00",
+  "clips": [
+   "pixabay:22946",
+   "pixabay:98826",
+   "pixabay:17779",
+   "pixabay:247436",
+   "pixabay:264973",
+   "pixabay:11342",
+   "pixabay:109613",
+   "pixabay:217806"
+  ],
+  "bgm": "game.mp3",
+  "style": "pastel_jelly"
  }
 ]
