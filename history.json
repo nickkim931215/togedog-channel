@@ -2813,5 +2813,26 @@
   ],
   "bgm": "game.mp3",
   "style": "pastel_jelly"
+ },
+ {
+  "date": "2026-12-19T15:55+09:00",
+  "slot": "noon",
+  "category": "breed",
+  "topic": "앙증맞은 한 주먹 솜뭉치 포메라니안이 원래 북극에서 썰매를 끌던 '15kg 대형견'이었다는 놀라운 반전",
+  "title": "포메라니안의 충격적인 과거",
+  "file": "20261219_1555_noon_포메라니안의_충격적인_과거.mp4",
+  "video_id": "6pL7eDRDxWY",
+  "publish_at": "2026-12-20T12:30:00+09:00",
+  "clips": [
+   "pixabay:158024",
+   "pixabay:157288",
+   "pixabay:186205",
+   "pixabay:131920",
+   "pixabay:131824",
+   "pixabay:154222",
+   "pixabay:132355"
+  ],
+  "bgm": "game.mp3",
+  "style": "cinema_gold"
  }
 ]
