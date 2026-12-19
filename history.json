@@ -2877,5 +2877,25 @@
   ],
   "bgm": "game.mp3",
   "style": "handwritten_diary"
+ },
+ {
+  "date": "2026-12-20T07:30+09:00",
+  "slot": "morning",
+  "category": "walk_tips",
+  "topic": "산책할 때 냄새 맡느라 멈춘 강아지를 줄 당겨 재촉하면 절대 안 되는 놀라운 이유",
+  "title": "산책할 때 줄 당기면 안 되는 이유",
+  "file": "20261220_0730_morning_산책할_때_줄_당기면_안_되는_이유.mp4",
+  "video_id": "YAhXGj-WFeo",
+  "publish_at": "2026-12-21T06:30:00+09:00",
+  "clips": [
+   "pixabay:30518",
+   "pixabay:111928",
+   "pixabay:111922",
+   "pixabay:237916",
+   "pixabay:111925",
+   "pixabay:353850"
+  ],
+  "bgm": "game.mp3",
+  "style": "pop_sticker"
  }
 ]
