@@ -2834,5 +2834,48 @@
   ],
   "bgm": "game.mp3",
   "style": "cinema_gold"
+ },
+ {
+  "date": "2026-12-20T01:02+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 내리는 날 강아지와 산책🎄",
+  "file": "20261220_0102_evening_play.mp4",
+  "video_id": "tkX1DKZL4Ag",
+  "play": {
+   "seed": 696127,
+   "cast": 21,
+   "time": "night",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-20T18:00:00+09:00",
+  "clips": []
+ },
+ {
+  "date": "2026-12-20T01:23+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "보호자 품에 푹 안겨 땅 꺼지게 '푸우우' 깊은 한숨 내쉬는 강아지의 심쿵 속뜻",
+  "title": "품에서 깊은 한숨 쉬는 강아지의 속뜻",
+  "file": "20261220_0123_night_품에서_깊은_한숨_쉬는_강아지의_속뜻.mp4",
+  "video_id": "vVFNANL_slU",
+  "publish_at": "2026-12-20T21:00:00+09:00",
+  "clips": [
+   "pixabay:9492",
+   "pixabay:1076",
+   "pixabay:118136",
+   "pixabay:311103",
+   "pixabay:85772",
+   "pixabay:360120",
+   "pixabay:222838"
+  ],
+  "bgm": "game.mp3",
+  "style": "handwritten_diary"
  }
 ]
