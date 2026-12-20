@@ -2897,5 +2897,48 @@
   ],
   "bgm": "game.mp3",
   "style": "pop_sticker"
+ },
+ {
+  "date": "2026-12-20T16:03+09:00",
+  "slot": "noon",
+  "category": "cute",
+  "topic": "퇴근하고 집에 오면 꼭 입에 인형이나 슬리퍼를 덥석 물고 마중 나오는 강아지의 심쿵 속뜻",
+  "title": "퇴근길 댕댕이가 인형 물고 반기는 심쿵 이유",
+  "file": "20261220_1603_noon_퇴근길_댕댕이가_인형_물고_반기는_심쿵_이유.mp4",
+  "video_id": "PbLVFCcqlxw",
+  "publish_at": "2026-12-21T12:30:00+09:00",
+  "clips": [
+   "pixabay:189876",
+   "pixabay:49063",
+   "pixabay:119587",
+   "pixabay:132645",
+   "pixabay:75515",
+   "pixabay:159753",
+   "pixabay:62488"
+  ],
+  "bgm": "game.mp3",
+  "style": "cinema_gold"
+ },
+ {
+  "date": "2026-12-20T16:09+09:00",
+  "slot": "evening",
+  "category": "behavior",
+  "topic": "신나게 장난치다 말고 갑자기 허공에 '에취!' 폭풍 재채기하는 강아지의 귀여운 속뜻",
+  "title": "놀다가 갑자기 재채기하는 강아지 속뜻",
+  "file": "20261220_1609_evening_놀다가_갑자기_재채기하는_강아지_속뜻.mp4",
+  "video_id": "gxK_srqDWRk",
+  "publish_at": "2026-12-21T18:00:00+09:00",
+  "clips": [
+   "pixabay:178030",
+   "pixabay:4740",
+   "pixabay:26852",
+   "pixabay:109819",
+   "pixabay:28722",
+   "pixabay:62911",
+   "pixabay:7259",
+   "pixabay:236699"
+  ],
+  "bgm": "game.mp3",
+  "style": "mood_cinema"
  }
 ]
