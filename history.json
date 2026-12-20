@@ -2940,5 +2940,26 @@
   ],
   "bgm": "game.mp3",
   "style": "mood_cinema"
+ },
+ {
+  "date": "2026-12-21T01:18+09:00",
+  "slot": "night",
+  "category": "cute",
+  "topic": "꿀잠 자면서 '뾱뾱' 소리 내고 허공에 폭풍 헛발질하는 강아지의 심쿵 잠꼬대 속뜻",
+  "title": "강아지가 자면서 헛발질하는 진짜 이유",
+  "file": "20261221_0118_night_강아지가_자면서_헛발질하는_진짜_이유.mp4",
+  "video_id": "64u86GRiNa0",
+  "publish_at": "2026-12-21T21:00:00+09:00",
+  "clips": [
+   "pixabay:204221",
+   "pixabay:15305",
+   "pixabay:259262",
+   "pixabay:45587",
+   "pixabay:303656",
+   "pixabay:3756",
+   "pixabay:356960"
+  ],
+  "bgm": "game.mp3",
+  "style": "handwritten_diary"
  }
 ]
