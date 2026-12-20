@@ -2961,5 +2961,26 @@
   ],
   "bgm": "game.mp3",
   "style": "handwritten_diary"
+ },
+ {
+  "date": "2026-12-21T04:32+09:00",
+  "slot": "morning",
+  "category": "behavior",
+  "topic": "물에 젖지도 않았는데 갑자기 온몸을 '부르르' 탈탈 터는 강아지의 놀라운 반전 속뜻",
+  "title": "강아지가 마른 몸을 탈탈 터는 반전 이유",
+  "file": "20261221_0432_morning_강아지가_마른_몸을_탈탈_터는_반전_이유.mp4",
+  "video_id": "fa8BR4FQeaU",
+  "publish_at": "2026-12-22T06:30:00+09:00",
+  "clips": [
+   "pixabay:153839",
+   "pixabay:24567",
+   "pixabay:237003",
+   "pixabay:74257",
+   "pixabay:306120",
+   "pixabay:132257",
+   "pixabay:133959"
+  ],
+  "bgm": "game.mp3",
+  "style": "pop_sticker"
  }
 ]
