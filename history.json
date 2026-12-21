@@ -2982,5 +2982,47 @@
   ],
   "bgm": "game.mp3",
   "style": "pop_sticker"
+ },
+ {
+  "date": "2026-12-21T16:50+09:00",
+  "slot": "noon",
+  "category": "walk_tips",
+  "topic": "산책할 때 매일 걷던 길을 '반대 방향'으로만 돌아도 강아지가 2배 더 행복해하는 놀라운 이유",
+  "title": "산책길 반대로만 돌아도 강아지가 행복한 이유",
+  "file": "20261221_1650_noon_산책길_반대로만_돌아도_강아지가_행복한_이유.mp4",
+  "video_id": "TTcWWekjL9U",
+  "publish_at": "2026-12-22T12:30:00+09:00",
+  "clips": [
+   "pixabay:181704",
+   "pixabay:63209",
+   "pixabay:166038",
+   "pixabay:115586",
+   "pixabay:231604",
+   "pixabay:367907"
+  ],
+  "bgm": "game.mp3",
+  "style": "info_card"
+ },
+ {
+  "date": "2026-12-21T16:55+09:00",
+  "slot": "evening",
+  "category": "play",
+  "topic": "투게독 플레이",
+  "title": "눈 펑펑 내리는 날 강아지와 겨울 산책 ❄️",
+  "file": "20261221_1655_evening_play.mp4",
+  "video_id": "FMWQBWysuY0",
+  "play": {
+   "seed": 839724,
+   "cast": 21,
+   "time": "day",
+   "scenes": [
+    "gift",
+    "bungeo",
+    "snowrun",
+    "xmas"
+   ]
+  },
+  "publish_at": "2026-12-22T18:00:00+09:00",
+  "clips": []
  }
 ]
