@@ -3024,5 +3024,47 @@
   },
   "publish_at": "2026-12-22T18:00:00+09:00",
   "clips": []
+ },
+ {
+  "date": "2026-12-22T05:26+09:00",
+  "slot": "night",
+  "category": "walk_tips",
+  "topic": "산책 끝나고 집에 돌아오자마자 사료부터 바로 챙겨주면 절대 안 되는 의외의 위험한 이유",
+  "title": "산책 직후 사료 주면 안 되는 위험한 이유",
+  "file": "20261222_0526_night_산책_직후_사료_주면_안_되는_위험한_이유.mp4",
+  "video_id": "7v8Hw2U6ofM",
+  "publish_at": "2026-12-22T21:00:00+09:00",
+  "clips": [
+   "pixabay:216020",
+   "pixabay:12867",
+   "pixabay:62486",
+   "pixabay:235300",
+   "pixabay:5630",
+   "pixabay:20884",
+   "pixabay:259264"
+  ],
+  "bgm": "game.mp3",
+  "style": "pastel_jelly"
+ },
+ {
+  "date": "2026-12-22T05:30+09:00",
+  "slot": "morning",
+  "category": "behavior",
+  "topic": "장난감 던져달라고 물고 와놓고 막상 손 내밀면 절대 안 뺏기려고 버티는 강아지의 귀여운 반전 속뜻",
+  "title": "장난감 가져와서 안 주는 진짜 속뜻",
+  "file": "20261222_0530_morning_장난감_가져와서_안_주는_진짜_속뜻.mp4",
+  "video_id": "fJWSFgohF2U",
+  "publish_at": "2026-12-23T06:30:00+09:00",
+  "clips": [
+   "pixabay:120522",
+   "pixabay:37476",
+   "pixabay:109815",
+   "pixabay:111921",
+   "pixabay:45129",
+   "pixabay:133963",
+   "pixabay:63210"
+  ],
+  "bgm": "game.mp3",
+  "style": "pop_sticker"
  }
 ]
