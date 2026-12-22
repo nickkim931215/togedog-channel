@@ -3066,5 +3066,26 @@
   ],
   "bgm": "game.mp3",
   "style": "pop_sticker"
+ },
+ {
+  "date": "2026-12-22T10:47+09:00",
+  "slot": "noon",
+  "category": "breed",
+  "topic": "토실토실 식빵 엉덩이 웰시코기가 유독 다리가 짤막한 치명적인 반전 이유",
+  "title": "웰시코기 다리가 짧은 반전 이유",
+  "file": "20261222_1047_noon_웰시코기_다리가_짧은_반전_이유.mp4",
+  "video_id": "6mTETQNff_U",
+  "publish_at": "2026-12-23T12:30:00+09:00",
+  "clips": [
+   "pixabay:37475",
+   "pixabay:37481",
+   "pixabay:37470",
+   "pixabay:37477",
+   "pixabay-img:6902543",
+   "pixabay-img:7578842",
+   "pixabay-img:7853026"
+  ],
+  "bgm": "game.mp3",
+  "style": "handwritten_diary"
  }
 ]
