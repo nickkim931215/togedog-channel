@@ -3087,5 +3087,26 @@
   ],
   "bgm": "game.mp3",
   "style": "handwritten_diary"
+ },
+ {
+  "date": "2026-12-23T03:15+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "잘 때 꼭 보호자 등 뒤에 자기 몸을 '착' 밀착하고 등을 맞대고 자는 강아지의 심쿵 속뜻",
+  "title": "등 맞대고 자는 강아지 심쿵 속뜻",
+  "file": "20261223_0315_night_등_맞대고_자는_강아지_심쿵_속뜻.mp4",
+  "video_id": "64N40OWA94w",
+  "publish_at": "2026-12-23T21:00:00+09:00",
+  "clips": [
+   "pixabay:311089",
+   "pixabay:381705",
+   "pixabay:128899",
+   "pixabay:37481",
+   "pixabay:248851",
+   "pixabay:298393",
+   "pixabay:33662"
+  ],
+  "bgm": "game.mp3",
+  "style": "mood_cinema"
  }
 ]
