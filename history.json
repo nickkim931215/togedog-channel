@@ -3108,5 +3108,26 @@
   ],
   "bgm": "game.mp3",
   "style": "mood_cinema"
+ },
+ {
+  "date": "2026-12-23T06:01+09:00",
+  "slot": "morning",
+  "category": "breed",
+  "topic": "세상에서 제일 똑똑한 보더콜리가 산책할 때 보호자 발뒤꿈치만 빤히 노려보며 살금살금 걷는 반전 본능",
+  "title": "보더콜리가 내 발뒤꿈치만 보는 이유",
+  "file": "20261223_0601_morning_보더콜리가_내_발뒤꿈치만_보는_이유.mp4",
+  "video_id": "Smt4g43XWc4",
+  "publish_at": "2026-12-24T06:30:00+09:00",
+  "clips": [
+   "pixabay:219661",
+   "pixabay:116943",
+   "pixabay:171030",
+   "pixabay:3166",
+   "pixabay:7259",
+   "pixabay:10820",
+   "pixabay:5631"
+  ],
+  "bgm": "game.mp3",
+  "style": "pastel_jelly"
  }
 ]
