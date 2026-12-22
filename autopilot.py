@@ -1,7 +1,7 @@
 """투게독 채널 완전 자동: 주제 선정 → 대본 → 영상 → 예약 업로드 → 기록. (GitHub Actions)
 캄모니(youtube-auto) 코드를 복사해 고친 것 — 캄모니와 저장소 · 비밀값 · 시각 모두 따로.
 
-  python autopilot.py --schedule        # 예약 대기열 채우기 (06:30 / 12:30 / 18:00 / 21:00 KST) — 자동 실행은 이것
+  python autopilot.py --schedule        # 예약 대기열 채우기 (06:30 / 12:30 / 21:00 KST) — 자동 실행은 이것
   python autopilot.py --plan            # 만들 회차 수만 출력
   python autopilot.py --no-upload       # 업로드 없이 1편 시험 제작
   python autopilot.py --category behavior --topic "..."   # 카테고리 · 주제 지정
@@ -57,9 +57,10 @@ SLOTS = {
 LABELS = {"breed": "견종 상식", "walk_tips": "산책 꿀팁", "behavior": "행동의 속뜻", "cute": "댕댕이 공감"}
 BASE_TAGS = ["Shorts", "투게독", "강아지"]
 # 유튜브 예약 공개 시각 (KST) — 사장님 11/09 결정 06:30 / 18:00 / 21:00, 11/19 점심 12:30 추가 (하루 4편)
-PUBLISH_TIMES = {"morning": (6, 30), "noon": (12, 30), "evening": (18, 0), "night": (21, 0)}
-# 18시 칸은 이틀에 한 번 투게독 플레이 영상 (사장님 11/09 결정). 플레이 영상 제작이 준비되기 전엔 강아지 영상으로 채움
-PLAY_READY = True
+# → 12/22 하루 3편: 18시 칸 폐지 (그 칸의 플레이 영상 조회수 중앙값 42회 vs 강아지 영상 약 1,000회)
+PUBLISH_TIMES = {"morning": (6, 30), "noon": (12, 30), "night": (21, 0)}
+# 투게독 플레이 영상 (원래 18시 칸 이틀에 한 번) — 12/22 사장님 결정으로 중단. 다시 켜려면 True + 18시 칸 복구
+PLAY_READY = False
 HORIZON = timedelta(hours=26)    # 이 시간 안에 공개될 회차만 미리 만듦
 LEAD = timedelta(minutes=25)     # 1편 제작·업로드 여유
 SCENE_RULE = ("\n배경 영상 검색어(scenes)는 모두 강아지 장면으로: 첫 단어는 반드시 dog "
@@ -261,7 +262,7 @@ def main():
         at = datetime.fromisoformat(a.publish_at).replace(tzinfo=KST)
         slot = next((k for k, (hh, mm) in PUBLISH_TIMES.items() if (hh, mm) == (at.hour, at.minute)), None)
         if not slot:
-            raise SystemExit("❌ --publish-at 은 공개 시각(06:30/12:30/18:00/21:00) 중 하나여야 함")
+            raise SystemExit("❌ --publish-at 은 공개 시각(06:30/12:30/21:00) 중 하나여야 함")
         privacy = "private"  # 예약 공개는 비공개로 올린 뒤 publishAt 이 되면 공개
     if not run_with_retry(slot=slot, topic=a.topic, upload=not a.no_upload, privacy=privacy, category=a.category,
                           publish_at=at):
