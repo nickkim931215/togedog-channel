@@ -121,7 +121,7 @@ def run_once(slot: str, topic: str | None, upload: bool, privacy: str, category:
            topic=None, title=None, voice=None, progress=None)
     if not topic:
         report("plan", "주제 회의 시작! 지난 영상이랑 안 겹치게 고를게요", "gemini")
-        topic = pick_topic(PROFILE, f"{SLOTS[slot][0]}\n이번 카테고리: {cat_desc}", [h["topic"] for h in history])
+        topic = pick_topic(PROFILE, f"{SLOTS[slot][0]}\n이번 카테고리: {cat_desc}", [t for h in history for t in (h.get("topic"), h.get("title")) if t])
     report("plan", f"주제 확정: {topic}", "gemini", topic=topic)
     print(f"▶ [{slot}/{category}] 주제: {topic}")
     report("script", "대본 쓰기 시작합니다 ✍️", "gemini", stage="script")
@@ -154,7 +154,7 @@ def run_play(slot: str, upload: bool, privacy: str, publish_at: datetime | None,
     report("play", "오늘은 게임 플레이 영상! 투게독 접속해서 촬영 시작합니다 🎮", "player", stage="play", slot=slot,
            category="play", label="게임 플레이", publish_at=publish_at.isoformat() if publish_at else None,
            topic="투게독 플레이", title=None, voice=None, progress=None)
-    s = make_play(out)
+    s = make_play(out, avoid=[h["title"] for h in history if h.get("category") == "play"][-12:])
     report("play", f"촬영 · 편집 끝! 제목은 '{s['title']}'", "player", title=s["title"])
     print(f"▶ [{slot}/play] 제목: {s['title']}")
     record = {"date": now.isoformat(timespec="minutes"), "slot": slot, "category": "play", "topic": "투게독 플레이",

@@ -306,6 +306,8 @@ SCRIPT_PROMPT = """너는 유튜브 쇼츠 '투게독' 채널의 내레이터 �
 - 마지막 문장(마무리 장면)은 '투게독'을 부르며 해 보라고 권하기 (링크 · 주소 말하지 않기).
 - 친구에게 내 산책을 보여 주듯 밝고 다정한 브이로그 말투, 존댓말. 과장 광고 · 1등 같은 표현 금지. 이모지 금지.
 - title: 쇼츠 제목 25자 안쪽 (이모지 1개까지), description: 2문장, tags: 5개 (# 없이).
+- title 은 이번 영상에만 있는 장면 · 사람 수 · 시간대를 살려서. 아래 지난 제목들과 단어 · 구조가 겹치지 않게 (예: 지난번이 '눈 오는 날 산책'이면 이번엔 붕어빵 · 선물 · 트리 · 이웃 인사 같은 다른 순간으로).
+{avoid}
 JSON: {{"title": "...", "sentences": ["..."], "description": "...", "tags": ["..."]}}"""
 
 SCENE_DESC = {"walk": "공원 광장을 강아지와 걷기", "talk": "지나가는 이웃에게 '안녕하세요' 말풍선 인사",
@@ -315,7 +317,7 @@ SCENE_DESC = {"walk": "공원 광장을 강아지와 걷기", "talk": "지나가
               "xmas": "큰 크리스마스 트리 앞에 서면 오르골 캐롤이 흘러나옴 (강아지는 눈 냄새를 킁킁)", "gift": "지도 곳곳에 숨은 산타 선물 상자를 찾아 열기 (뼈다구 보상, 12월 25일까지 매일 바뀜)", "snowrun": "눈이 쌓인 땅을 달리면 발자국이 남고 눈가루가 튐", "ending": "마무리: 동네 전체를 멀리서 + 투게독 로고"}
 
 
-def write_play_script(cfg: dict, names: list[str], lens: list[float]) -> dict:
+def write_play_script(cfg: dict, names: list[str], lens: list[float], avoid: list[str] | None = None) -> dict:
     """찍힌 장면에 맞춘 내레이션 대본 (Gemini)."""
     from google import genai
     from google.genai import types
@@ -327,7 +329,8 @@ def write_play_script(cfg: dict, names: list[str], lens: list[float]) -> dict:
         scenes="\n".join(f"{i + 1}. {SCENE_DESC.get(k, k)} ({l:.0f}초)" for i, (k, l) in enumerate(zip(names, lens))),
         n=n, crowd="한산함" if n < 15 else "북적북적" if n >= 32 else "적당히 붐빔",
         time=("저녁 노을 · 가로등" if cfg["time"] == "night" else "맑은 낮") + (" · 눈이 펑펑 내리고 땅에 눈이 쌓인 겨울 (크리스마스 시즌)" if cfg.get("snow") else ""),
-        owner=cfg["owner"], pet=cfg["pet"], count=len(names), chars_each=int(min(lens) * 5.5))
+        owner=cfg["owner"], pet=cfg["pet"], count=len(names), chars_each=int(min(lens) * 5.5),
+        avoid=("지난 플레이 영상 제목:\n" + "\n".join(f"- {t}" for t in avoid)) if avoid else "")
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=HTTP)
     resp = _generate(client, FALLBACK_MODELS, prompt,
                      types.GenerateContentConfig(response_mime_type="application/json", temperature=0.9))
@@ -473,7 +476,7 @@ def add_carol(out: Path, clips: list, cfg: dict):
 
 
 def make_play(out: Path, seed: int | None = None, base: str = APP, headed=False, scenes: list[str] | None = None,
-              voice: bool = True, reuse: bool = False, snow: bool | None = None) -> dict:
+              voice: bool = True, reuse: bool = False, snow: bool | None = None, avoid: list[str] | None = None) -> dict:
     seed = seed if seed is not None else int(time.time()) % 1_000_000
     if snow is None:  # 자동: 겨울 시즌이면 겨울판
         snow = winter_season()
@@ -501,7 +504,7 @@ def make_play(out: Path, seed: int | None = None, base: str = APP, headed=False,
     if voice:
         try:
             names = [p.stem.split("_", 1)[1] for p, _ in clips]
-            script = write_play_script(cfg, names, [_dur(p) for p, _ in clips])
+            script = write_play_script(cfg, names, [_dur(p) for p, _ in clips], avoid)
             print("  대본:\n" + "\n".join(f"   - {x}" for x in script["sentences"]))
             wav, spans, spoken = narration(script["sentences"], work, TONE)
             narr = (wav, spans)
