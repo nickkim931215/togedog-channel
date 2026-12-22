@@ -21,7 +21,7 @@ from pathlib import Path
 KST = timezone(timedelta(hours=9))
 HISTORY = Path(__file__).resolve().parent / "history.json"
 MAX_LOG = 150
-LABELS = {"breed": "견종 상식", "walk_tips": "산책 꿀팁", "behavior": "행동의 속뜻", "cute": "댕댕이 공감",
+LABELS = {"breed": "견종 상식", "walk_tips": "산책 꿀팁", "behavior": "행동의 속뜻", "cute": "댕댕이 공감", "quiz": "댕댕이 퀴즈", "trivia": "강아지 잡학",
           "play": "게임 플레이"}
 _state = None
 

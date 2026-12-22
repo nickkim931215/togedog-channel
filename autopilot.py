@@ -47,14 +47,28 @@ CATEGORIES = {
              "마지막은 '공감되면 좋아요!'. 짧고 웃음 나게.",
              "웃음을 참으며 이야기하듯 장난스럽고 사랑스럽게",
              ["강아지", "귀여운강아지", "댕댕이"]),
+    # 12/22 사장님: 주제 안에서 상식 · 퀴즈 콘텐츠 더 많이
+    "quiz": ("강아지 상식 퀴즈 — 보호자도 헷갈리는 강아지 상식 하나를 퀴즈로 (예: 강아지가 볼 수 있는 색은? · 강아지 코 지문은 사람 지문처럼 다를까? · 강아지가 하루에 자는 시간은?)",
+             "이 영상은 퀴즈 형식: 첫 문장은 질문 하나를 또렷하게 (예: '강아지가 꼬리를 오른쪽으로 흔들 때, 기분은?'), "
+             "둘째 문장은 '3초 안에 맞혀 보세요!'처럼 생각할 틈, 그다음 정답을 한 문장으로 시원하게 공개, "
+             "이어서 이유 · 덧붙일 신기한 사실 1~2개, 마지막은 '맞히셨나요? 댓글로 정답 인증!'. "
+             "널리 확인된 사실만, 애매한 건 문제로 내지 말 것. 제목은 질문형으로 (예: '강아지 코 지문, 사람처럼 다 다를까?').",
+             "퀴즈 진행자처럼 밝고 궁금하게, 정답에서 신나게",
+             ["강아지퀴즈", "강아지상식", "반려견"]),
+    "trivia": ("강아지 잡학 · 신기한 사실 — 친구한테 말해 주고 싶은 강아지 이야기 (코 · 수염 · 발바닥 · 꼬리의 비밀, 강아지 역사, 세계의 유명한 강아지)",
+               "첫 문장은 '이거 알면 강아지가 달라 보여요' 같은 놀라운 사실 하나로 시작, 중간은 그 이유와 이어지는 신기한 사실 2개, "
+               "마지막은 '처음 알았다면 좋아요!'. 널리 확인된 사실만, 숫자가 확실하지 않으면 빼고.",
+               "신기한 비밀을 알려 주듯 생생하고 리듬감 있게",
+               ["강아지상식", "강아지잡학", "반려견"]),
 }
 SLOTS = {
-    "morning": ("아침 6시 반. 일어나서 아침 산책 나가기 전의 보호자들", {"walk_tips": 3, "behavior": 2, "breed": 2, "cute": 2}),
-    "noon": ("점심 12시 반. 점심시간에 잠깐 쉬며 보는 보호자 · 직장인들", {"cute": 3, "breed": 2, "behavior": 2, "walk_tips": 2}),
+    "morning": ("아침 6시 반. 일어나서 아침 산책 나가기 전의 보호자들", {"walk_tips": 2, "behavior": 3, "breed": 2, "cute": 3, "quiz": 2, "trivia": 2}),
+    "noon": ("점심 12시 반. 점심시간에 잠깐 쉬며 보는 보호자 · 직장인들", {"cute": 3, "breed": 3, "behavior": 2, "walk_tips": 1, "quiz": 3, "trivia": 2}),
     "evening": ("저녁 6시. 퇴근길 · 저녁 산책 전에 가볍게 보는 사람들", {"cute": 3, "walk_tips": 2, "breed": 2, "behavior": 2}),
-    "night": ("밤 9시. 저녁 산책 뒤 강아지와 쉬는 보호자들", {"behavior": 3, "cute": 3, "breed": 2, "walk_tips": 1}),
+    "night": ("밤 9시. 저녁 산책 뒤 강아지와 쉬는 보호자들", {"behavior": 3, "cute": 4, "breed": 2, "walk_tips": 1, "quiz": 2, "trivia": 2}),
 }
-LABELS = {"breed": "견종 상식", "walk_tips": "산책 꿀팁", "behavior": "행동의 속뜻", "cute": "댕댕이 공감"}
+LABELS = {"breed": "견종 상식", "walk_tips": "산책 꿀팁", "behavior": "행동의 속뜻", "cute": "댕댕이 공감",
+          "quiz": "댕댕이 퀴즈", "trivia": "강아지 잡학"}
 BASE_TAGS = ["Shorts", "투게독", "강아지"]
 # 유튜브 예약 공개 시각 (KST) — 사장님 11/09 결정 06:30 / 18:00 / 21:00, 11/19 점심 12:30 추가 (하루 4편)
 # → 12/22 하루 3편: 18시 칸 폐지 (그 칸의 플레이 영상 조회수 중앙값 42회 vs 강아지 영상 약 1,000회)
@@ -107,6 +121,33 @@ def pending_slots(now: datetime, history: list[dict]) -> list[tuple[str, datetim
     return [(slot, at) for i, (slot, at) in enumerate(todo) if at - now > LEAD * (i + 1)]
 
 
+_TOP: list[str] | None = None
+
+
+def top_titles(history: list[dict], n: int = 8) -> list[str]:
+    """최근 공개 영상 중 조회수 상위 n개 제목 — 주제 고를 때 '이런 방향' 참고용 (한 번 실행에 한 번만 조회).
+    못 가져오면 빈 목록 (제작은 그대로 진행)."""
+    global _TOP
+    if _TOP is not None:
+        return _TOP
+    _TOP = []
+    try:
+        from googleapiclient.discovery import build
+        from youtube_uploader import get_credentials
+        vids = [h for h in history[-150:] if h.get("video_id") and h.get("category") != "play"]
+        yt = build("youtube", "v3", credentials=get_credentials(CHANNEL))
+        views = {}
+        ids = [h["video_id"] for h in vids]
+        for i in range(0, len(ids), 50):
+            for it in yt.videos().list(part="statistics", id=",".join(ids[i:i + 50])).execute().get("items", []):
+                views[it["id"]] = int(it["statistics"].get("viewCount", 0))
+        vids = sorted((h for h in vids if views.get(h["video_id"])), key=lambda h: views[h["video_id"]], reverse=True)
+        _TOP = [f"{h['title']} (조회수 {views[h['video_id']]:,})" for h in vids[:n]]
+    except Exception as e:
+        print(f"  (잘 된 영상 목록 못 가져옴 — 없이 진행: {str(e)[:120]})")
+    return _TOP
+
+
 def run_once(slot: str, topic: str | None, upload: bool, privacy: str, category: str | None = None,
              publish_at: datetime | None = None) -> dict:
     from script_writer import pick_topic, write_script
@@ -122,7 +163,8 @@ def run_once(slot: str, topic: str | None, upload: bool, privacy: str, category:
            topic=None, title=None, voice=None, progress=None)
     if not topic:
         report("plan", "주제 회의 시작! 지난 영상이랑 안 겹치게 고를게요", "gemini")
-        topic = pick_topic(PROFILE, f"{SLOTS[slot][0]}\n이번 카테고리: {cat_desc}", [t for h in history for t in (h.get("topic"), h.get("title")) if t])
+        topic = pick_topic(PROFILE, f"{SLOTS[slot][0]}\n이번 카테고리: {cat_desc}", [t for h in history for t in (h.get("topic"), h.get("title")) if t],
+                           top_titles(history))
     report("plan", f"주제 확정: {topic}", "gemini", topic=topic)
     print(f"▶ [{slot}/{category}] 주제: {topic}")
     report("script", "대본 쓰기 시작합니다 ✍️", "gemini", stage="script")

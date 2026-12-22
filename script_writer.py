@@ -97,7 +97,7 @@ TOPIC_PROMPT = """너는 유튜브 쇼츠 채널의 기획자야.
 
 이미 다룬 주제 · 제목 (소재가 겹치거나 비슷하면 안 됨 — 같은 행동 · 같은 품종 · 같은 음식은 표현만 바꿔도 중복):
 {recent}
-{rejected}
+{winners}{rejected}
 이 시간대 시청자가 스크롤을 멈출 만한, 이번 카테고리에 맞는 새 주제 후보 5개를 정해.
 - 5개는 서로 다른 소재로. 위 목록에 없는, 아직 안 다룬 구체적인 상황 · 행동 · 물건 · 계절 이야기를 찾을 것.
 - 형식도 섞을 것: '~하는 이유'만 반복하지 말고 퀴즈 · 비교(A vs B) · 순위(TOP3) · 체크리스트 · 오해와 진실 · 상황극 등.
@@ -126,7 +126,7 @@ def similarity(a: str, b: str) -> float:
 SIMILAR = 0.6
 
 
-def pick_topic(profile: str, slot_desc: str, recent: list[str]) -> str:
+def pick_topic(profile: str, slot_desc: str, recent: list[str], winners: list[str] | None = None) -> str:
     """후보 5개를 받아 지난 주제 · 제목 전체와 겹치지 않는 것을 고름. 다 겹치면 한 번 더 받고, 그래도면 가장 덜 겹치는 것."""
     load_env()
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=HTTP)
@@ -136,6 +136,9 @@ def pick_topic(profile: str, slot_desc: str, recent: list[str]) -> str:
     for _ in range(2):
         prompt = TOPIC_PROMPT.format(profile=profile, slot_desc=slot_desc,
                                      recent="\n".join(f"- {t}" for t in recent[-200:]) or "(없음)",
+                                     winners=("\n이 채널에서 조회수가 특히 잘 나온 영상 (소재 반복은 금지 — 왜 잘 됐는지"
+                                              "(공감 가는 구체적인 순간 · 궁금증 · 제목 형식)를 참고해 새 소재에 적용):\n"
+                                              + "\n".join(f"- {t}" for t in winners) + "\n") if winners else "",
                                      rejected=("\n방금 낸 후보는 지난 영상과 겹쳐서 탈락 (이것들과도 다르게):\n"
                                                + "\n".join(f"- {t}" for t in rejected) + "\n") if rejected else "")
         data = json.loads(_generate(client, [fixed] if fixed else FALLBACK_MODELS, prompt, config).text)

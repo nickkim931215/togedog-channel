@@ -285,7 +285,7 @@ def join_with_xfade(clips: list[Path], durs: list[float], out: Path):
 
 
 AUDIO_EXT = (".mp3", ".m4a", ".wav", ".ogg", ".aac")
-BGM_MOODS = {"breed": "warm", "behavior": "warm", "walk_tips": "bright", "cute": "bright"}  # 카테고리 → bgm/<분위기>/ 폴더
+BGM_MOODS = {"breed": "warm", "behavior": "warm", "walk_tips": "bright", "cute": "bright", "quiz": "bright", "trivia": "warm"}  # 카테고리 → bgm/<분위기>/ 폴더
 LAST_BGM = ""  # 이번 영상에 쓴 곡 → autopilot이 history에 기록 (같은 곡 연달아 안 나오게)
 
 

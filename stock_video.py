@@ -17,7 +17,7 @@ from settings import BASE, load_env
 
 CACHE = BASE / "cache"
 HISTORY = BASE / "history.json"
-RECENT_VIDEOS = 90  # 최근 이만큼의 영상(약 한 달)에 쓴 클립은 제외
+RECENT_VIDEOS = 100_000  # 지금까지 쓴 클립은 전부 먼저 제외 (12/22 분석: 재사용 클립 많은 영상이 조회수 낮음) — 모자라면 기존처럼 다시 씀
 PICKED: list[str] = []  # 이번 영상에서 고른 클립 → autopilot이 history에 기록 (take_picked)
 ALLOW_RECENT = False  # True 면 최근에 쓴 클립도 후보 (강아지 영상이 모자랄 때 — 12/03 사장님: 초반 영상 다시 섞어 쓰기)
 
