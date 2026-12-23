@@ -3129,5 +3129,26 @@
   ],
   "bgm": "game.mp3",
   "style": "pastel_jelly"
+ },
+ {
+  "date": "2026-12-23T16:48+09:00",
+  "slot": "noon",
+  "category": "cute",
+  "topic": "\"이거 누가 이랬어?\" 대형 사고 쳐놓고 눈알만 데굴데굴 굴리는 유죄 댕댕이의 현실 반응 TOP 3",
+  "title": "사고 치고 눈 굴리는 유죄 댕댕이 반응 TOP3",
+  "file": "20261223_1648_noon_사고_치고_눈_굴리는_유죄_댕댕이_반응_TOP3.mp4",
+  "video_id": "GkSK6tZb970",
+  "publish_at": "2026-12-24T12:30:00+09:00",
+  "clips": [
+   "pixabay:156318",
+   "pixabay:217091",
+   "pixabay:15304",
+   "pixabay:111924",
+   "pixabay:30413",
+   "pixabay:332799",
+   "pixabay:131920"
+  ],
+  "bgm": "game.mp3",
+  "style": "cinema_gold"
  }
 ]
