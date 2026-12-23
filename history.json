@@ -3171,5 +3171,26 @@
   ],
   "bgm": "game.mp3",
   "style": "pop_sticker"
+ },
+ {
+  "date": "2026-12-24T05:53+09:00",
+  "slot": "morning",
+  "category": "trivia",
+  "topic": "친구한테 바로 써먹는 퀴즈! 사람 지문처럼 세상에 똑같은 게 단 하나도 없다는 강아지 '코주름'의 놀라운 비밀",
+  "title": "강아지 코에 숨겨진 엄청난 비밀",
+  "file": "20261224_0553_morning_강아지_코에_숨겨진_엄청난_비밀.mp4",
+  "video_id": "glL9lJUYuLw",
+  "publish_at": "2026-12-25T06:30:00+09:00",
+  "clips": [
+   "pixabay:109612",
+   "pixabay:23680",
+   "pixabay:397181",
+   "pixabay:125711",
+   "pixabay:233504",
+   "pixabay:9492",
+   "pixabay:103011"
+  ],
+  "bgm": "game.mp3",
+  "style": "mood_cinema"
  }
 ]
