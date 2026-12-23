@@ -3150,5 +3150,26 @@
   ],
   "bgm": "game.mp3",
   "style": "cinema_gold"
+ },
+ {
+  "date": "2026-12-24T03:11+09:00",
+  "slot": "night",
+  "category": "behavior",
+  "topic": "쉴 때마다 굳이 보호자 '발등' 위에 엉덩이 얹고 깔고 앉는 강아지의 사랑스러운 속뜻",
+  "title": "발등에 엉덩이 깔고 앉는 강아지의 진짜 속뜻",
+  "file": "20261224_0311_night_발등에_엉덩이_깔고_앉는_강아지의_진짜_속뜻.mp4",
+  "video_id": "OgDrg0ascL4",
+  "publish_at": "2026-12-24T21:00:00+09:00",
+  "clips": [
+   "pixabay:174580",
+   "pixabay:309124",
+   "pixabay:233504",
+   "pixabay:139433",
+   "pixabay:65530",
+   "pixabay:262181",
+   "pixabay:51784"
+  ],
+  "bgm": "game.mp3",
+  "style": "pop_sticker"
  }
 ]
