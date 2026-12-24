@@ -3212,5 +3212,26 @@
   ],
   "bgm": "game.mp3",
   "style": "info_card"
+ },
+ {
+  "date": "2026-12-25T02:55+09:00",
+  "slot": "night",
+  "category": "trivia",
+  "topic": "친구한테 바로 써먹는 퀴즈! 강아지 발바닥에서 고소한 '옥수수 팝콘 냄새'가 솔솔 나는 신기한 과학적 비밀",
+  "title": "강아지 발바닥에서 팝콘 냄새 나는 이유",
+  "file": "20261225_0255_night_강아지_발바닥에서_팝콘_냄새_나는_이유.mp4",
+  "video_id": "ghWUrrHZgJ8",
+  "publish_at": "2026-12-25T21:00:00+09:00",
+  "clips": [
+   "pixabay:192058",
+   "pixabay:63214",
+   "pixabay:317860",
+   "pixabay:158409",
+   "pixabay:63212",
+   "pixabay:135025",
+   "pixabay:37478"
+  ],
+  "bgm": "game.mp3",
+  "style": "cinema_gold"
  }
 ]
