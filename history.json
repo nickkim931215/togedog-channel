@@ -3192,5 +3192,25 @@
   ],
   "bgm": "game.mp3",
   "style": "mood_cinema"
+ },
+ {
+  "date": "2026-12-24T16:50+09:00",
+  "slot": "noon",
+  "category": "walk_tips",
+  "topic": "산책할 때 편하다고 쓰는 '자동 리드줄'이 도심 산책에서 의외로 위험해질 수 있는 3가지 이유",
+  "title": "도심 산책 시 자동줄이 위험한 이유",
+  "file": "20261224_1650_noon_도심_산책_시_자동줄이_위험한_이유.mp4",
+  "video_id": "sgOd9jodo3M",
+  "publish_at": "2026-12-25T12:30:00+09:00",
+  "clips": [
+   "pixabay:77311",
+   "pixabay:33572",
+   "pixabay:299589",
+   "pixabay:248266",
+   "pixabay:248276",
+   "pixabay:337305"
+  ],
+  "bgm": "game.mp3",
+  "style": "info_card"
  }
 ]
