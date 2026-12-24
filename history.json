@@ -3233,5 +3233,26 @@
   ],
   "bgm": "game.mp3",
   "style": "cinema_gold"
+ },
+ {
+  "date": "2026-12-25T05:50+09:00",
+  "slot": "morning",
+  "category": "behavior",
+  "topic": "산책 나가기 전 멍하니 자기 앞발을 사탕 빨듯 '찹찹' 핥는 강아지! 절대 그냥 넘기면 안 되는 3가지 진짜 속뜻",
+  "title": "산책 전 앞발을 핥는 진짜 속뜻 3가지",
+  "file": "20261225_0550_morning_산책_전_앞발을_핥는_진짜_속뜻_3가지.mp4",
+  "video_id": "LVKoezgOKzA",
+  "publish_at": "2026-12-26T06:30:00+09:00",
+  "clips": [
+   "pixabay:15305",
+   "pixabay:119587",
+   "pixabay:248263",
+   "pixabay:200621",
+   "pixabay:48469",
+   "pixabay:248283",
+   "pixabay:77503"
+  ],
+  "bgm": "game.mp3",
+  "style": "pop_sticker"
  }
 ]
