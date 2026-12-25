@@ -3275,5 +3275,31 @@
   ],
   "bgm": "game.mp3",
   "style": "handwritten_diary"
+ },
+ {
+  "date": "2026-12-26T02:56+09:00",
+  "slot": "night",
+  "category": "breed_deep",
+  "topic": "\"바퀴만 보면 달려드는 게 놀이?\" 보더콜리의 맹수 같은 '눈빛 조준'에 숨겨진 치명적 오해 TOP 3 (핵심 사실: 움직이는 자전거를 엎드려 노려보다 튀어나가는 행동은 재미가 아니라 보더콜리 고유의 '아이(The Eye)' 몰이 본능이 스트레스로 인해 왜곡 발현된 강박 행동입니다.)",
+  "title": "자전거 노려보는 보더콜리의 위험한 신호",
+  "file": "20261226_0256_night_자전거_노려보는_보더콜리의_위험한_신호.mp4",
+  "video_id": "CO1XRsduTz4",
+  "hook": "fact",
+  "format": "top3",
+  "first": "보더콜리가 자전거를 엎드려 노려보는 건 신나서가 아니에요.",
+  "breed": "보더콜리",
+  "angle": "흔한 오해와 진실",
+  "publish_at": "2026-12-26T21:00:00+09:00",
+  "clips": [
+   "pixabay:171030",
+   "pixabay:7259",
+   "pixabay:219661",
+   "pixabay:5631",
+   "pixabay:178185",
+   "pixabay-img:10081002",
+   "pixabay:342355"
+  ],
+  "bgm": "game.mp3",
+  "style": "info_card"
  }
 ]
