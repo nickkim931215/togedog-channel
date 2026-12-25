@@ -3254,5 +3254,26 @@
   ],
   "bgm": "game.mp3",
   "style": "pop_sticker"
+ },
+ {
+  "date": "2026-12-25T17:03+09:00",
+  "slot": "noon",
+  "category": "cute",
+  "topic": "\"거울 속에 웬 낯선 댕댕이가?!\" 거울 처음 본 강아지들의 치명적인 현실 반응 TOP 3",
+  "title": "거울 처음 본 강아지 현실 반응 TOP3",
+  "file": "20261225_1703_noon_거울_처음_본_강아지_현실_반응_TOP3.mp4",
+  "video_id": "5SuluJUwyXg",
+  "publish_at": "2026-12-26T12:30:00+09:00",
+  "clips": [
+   "pixabay:180682",
+   "pixabay:106731",
+   "pixabay:14869",
+   "pixabay:106733",
+   "pixabay:237987",
+   "pixabay:122604",
+   "pixabay:108132"
+  ],
+  "bgm": "game.mp3",
+  "style": "handwritten_diary"
  }
 ]
