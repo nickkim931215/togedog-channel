@@ -3301,5 +3301,29 @@
   ],
   "bgm": "game.mp3",
   "style": "info_card"
+ },
+ {
+  "date": "2026-12-26T05:49+09:00",
+  "slot": "morning",
+  "category": "history",
+  "topic": "만약 강아지 코가 찍어낸 냄새 추적 결과가 인간 법정에서 진짜 '증거'로 채택된다면? (핵심 사실: 후각 수용체가 3억 개에 달하는 탐지견 블러드하운드는 최장 300시간(약 12일)이 지난 냄새 흔적까지 찾아낼 수 있어 미국을 비롯한 다수 국가 법정에서 견공 중 유일하게 추적 결과를 공식 법적 증거로 인정받습니다.)",
+  "title": "법정에 증인으로 출석하는 강아지",
+  "file": "20261226_0549_morning_법정에_증인으로_출석하는_강아지.mp4",
+  "video_id": "_SiBl4sFRAQ",
+  "hook": "story",
+  "format": "whatif",
+  "first": "19세기 미국의 어느 엄숙한 법정.",
+  "publish_at": "2026-12-27T06:30:00+09:00",
+  "clips": [
+   "pixabay:217078",
+   "pixabay:4369",
+   "pixabay:98822",
+   "pixabay:98821",
+   "pixabay:111922",
+   "pixabay:98824",
+   "pixabay:46106"
+  ],
+  "bgm": "game.mp3",
+  "style": "mood_cinema"
  }
 ]
