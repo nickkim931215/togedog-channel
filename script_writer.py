@@ -20,6 +20,7 @@ PROMPT = """너는 유튜브 쇼츠 대본 작가야. 주제: "{topic}"
 - 한국어, 소리 내어 읽었을 때 약 {seconds}초 분량 (대략 {chars}자 내외)
 - 문장 {n_min}~{n_max}개. 각 문장은 화면 자막 한 장면이 되므로 짧고 임팩트 있게 (한 문장 35자 이내)
 - 첫 문장은 스크롤을 멈추게 하는 강한 후킹, 마지막 문장은 여운이나 행동 유도
+- 첫 문장은 매번 다른 말투 · 구조로. 주제 뒤에 (첫 문장 방식)이 있으면 그 방식을 따르고 (첫 문장 금지) 표현은 쓰지 말 것
 - ⚠️ 시청 유지: 시청자가 가장 많이 떠나는 곳은 3~7초, 즉 둘째 · 셋째 문장 (12/22 채널 분석). 둘째 문장에서 바로 답의 실마리나
   의외의 사실을 던질 것. 인사 · 배경 설명 · '오늘은 ~를 알아볼게요' · 첫 문장을 다른 말로 되풀이하기 금지.
   핵심을 끝까지 아껴 두지 말고 절반 안에 한 번 터뜨린 뒤, 이유와 덧붙일 사실로 이어 가기.
@@ -103,11 +104,49 @@ TOPIC_PROMPT = """너는 유튜브 쇼츠 채널의 기획자야.
 이미 다룬 주제 · 제목 (소재가 겹치거나 비슷하면 안 됨 — 같은 행동 · 같은 품종 · 같은 음식은 표현만 바꿔도 중복):
 {recent}
 {winners}{rejected}
-이 시간대 시청자가 스크롤을 멈출 만한, 이번 카테고리에 맞는 새 주제 후보 5개를 정해.
-- 5개는 서로 다른 소재로. 위 목록에 없는, 아직 안 다룬 구체적인 상황 · 행동 · 물건 · 계절 이야기를 찾을 것.
-- 형식도 섞을 것: '~하는 이유'만 반복하지 말고 퀴즈 · 비교(A vs B) · 순위(TOP3) · 체크리스트 · 오해와 진실 · 상황극 등.
-- 너무 무겁거나 우울한 주제는 피하기.
-JSON으로만 답해: {{"topics": ["후보1", "후보2", "후보3", "후보4", "후보5"]}}"""
+이 채널은 '강아지에 대한 모든 것을 알려 주는 지식 채널'이야. 이번 카테고리에 맞는 새 주제 후보 5개를 정해.
+- 모든 주제는 보호자 대부분이 처음 듣는 '구체적인 사실 · 지식' 하나가 중심이어야 함
+  (예: 견종이 원래 하던 일, 이름의 유래, 몸 구조의 수치, 역사 속 실제 사건, 연구로 밝혀진 사실, 흔한 관리 상식의 오류).
+- ⚠️ 금지 (12/26 사장님: "당연한 이야기를 주제로 만들고 있다, 터무니없다"):
+  누구나 아는 당연한 이야기(강아지는 산책을 좋아해요 · 주인을 반겨요 · 자면서 꿈을 꿔요),
+  근거 없는 '속뜻 · 진짜 마음' 추측, 억지 감성 · 귀여움 나열, 사소한 일상 공감, 지어낸 사실.
+- 5개는 서로 다른 소재로, 위 목록과 겹치지 않게. 너무 무겁거나 우울한 주제는 피하기.
+- 주제 문장을 '~의 놀라운 비밀 · 반전 이유'로 끝내는 꼴 반복 금지. 견주가 '어, 우리 애 얘기다!' 하고 멈추거나 '진짜?' 하고 궁금해질 표현으로.
+- 각 후보에 그 주제의 핵심 사실(fact)을 한 문장으로 같이 적을 것. 확실하지 않은 사실이면 그 후보는 내지 말 것.
+JSON으로만 답해: {{"topics": [{{"topic": "주제", "fact": "핵심 사실 한 문장"}}, ...5개]}}"""
+
+JUDGE_PROMPT = """너는 강아지 지식 유튜브 채널의 깐깐한 편집장이야. 아래 쇼츠 주제 후보를 심사해.
+{cands}
+
+후보마다 1~10점:
+- new: 강아지 보호자 대부분이 이미 아는 당연한 이야기면 1~3, 처음 듣는 구체적인 사실이면 8~10
+- true: 핵심 사실이 널리 확인된 사실이면 9~10, 애매하거나 과장 · 지어낸 것 같으면 1~5
+- fun: 끝까지 보고 싶을 만큼 궁금한가
+JSON으로만 답해: {{"scores": [{{"i": 번호, "new": 점수, "true": 점수, "fun": 점수}}, ...]}}"""
+
+
+def judge_topics(client, models, cands: list[dict]) -> list[tuple[float, dict]]:
+    """편집장 심사 — 당연한 이야기 · 확인 안 된 사실은 탈락. [(점수, 후보)] 통과한 것만, 높은 순."""
+    lines = "\n".join(f"{i}. {c['topic']} — 핵심 사실: {c.get('fact', '')}" for i, c in enumerate(cands))
+    try:
+        data = json.loads(_generate(client, models, JUDGE_PROMPT.format(cands=lines),
+                                    types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2)).text)
+    except Exception as e:  # 심사가 실패해도 제작은 계속 (후보 순서대로)
+        print(f"  (주제 심사 건너뜀: {str(e)[:100]})")
+        return [(0.0, c) for c in cands]
+    out = []
+    for sc in data.get("scores") or []:
+        try:
+            i, n, tr, f = int(sc["i"]), float(sc["new"]), float(sc["true"]), float(sc["fun"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not 0 <= i < len(cands):
+            continue
+        ok = n >= 7 and tr >= 8
+        print(f"  주제 심사 {'✔' if ok else '✘'} 새로움 {n:.0f} · 정확 {tr:.0f} · 재미 {f:.0f}: {cands[i]['topic']}")
+        if ok:
+            out.append((n + tr + f, cands[i]))
+    return sorted(out, key=lambda x: x[0], reverse=True)
 
 # 제목마다 붙는 공통 말 — 빼고 비교해야 진짜 소재가 겹치는지 보임
 _STOP = sorted(["고양이", "강아지", "댕댕이", "집사", "보호자", "진짜", "이유", "반전", "속마음", "속뜻", "의외의", "놀라운",
@@ -146,16 +185,28 @@ def pick_topic(profile: str, slot_desc: str, recent: list[str], winners: list[st
                                               + "\n".join(f"- {t}" for t in winners) + "\n") if winners else "",
                                      rejected=("\n방금 낸 후보는 지난 영상과 겹쳐서 탈락 (이것들과도 다르게):\n"
                                                + "\n".join(f"- {t}" for t in rejected) + "\n") if rejected else "")
-        data = json.loads(_generate(client, [fixed] if fixed else FALLBACK_MODELS, prompt, config).text)
-        cands = [t.strip() for t in (data.get("topics") or [data.get("topic", "")]) if isinstance(t, str) and t.strip()]
-        for t in cands:
+        models = [fixed] if fixed else FALLBACK_MODELS
+        data = json.loads(_generate(client, models, prompt, config).text)
+        raw = data.get("topics") or [data.get("topic", "")]
+        cands = [c if isinstance(c, dict) else {"topic": c} for c in raw if c]
+        cands = [c for c in cands if isinstance(c.get("topic"), str) and c["topic"].strip()]
+        fresh = []
+        for c in cands:
+            t = c["topic"].strip()
             score = max((similarity(t, r) for r in recent), default=0.0)
             if score < SIMILAR:
-                return t
+                fresh.append(c)
+                continue
             print(f"  주제 후보 탈락 (지난 영상과 {score:.0%} 겹침): {t}")
             rejected.append(t)
-            if best is None or score < best[0]:
-                best = (score, t)
+        passed = judge_topics(client, models, fresh) if fresh else []
+        if passed:
+            c = passed[0][1]
+            return f"{c['topic'].strip()} (핵심 사실: {c['fact'].strip()})" if c.get("fact") else c["topic"].strip()
+        for c in fresh:  # 심사에서 다 떨어짐 → 다음 회의에서 다르게
+            rejected.append(c["topic"].strip())
+            if best is None:
+                best = (1.0, c["topic"].strip())
     if best is None:
         raise RuntimeError("주제 후보를 받지 못했어요")
     return best[1]
@@ -198,3 +249,38 @@ def write_script(topic: str, seconds: int = 30, model: str | None = None) -> dic
     data = json.loads(resp.text)
     data["sentences"] = [s.strip() for s in data["sentences"] if s.strip()]
     return data
+
+
+FACT_PROMPT = """너는 강아지 지식 채널의 사실 확인 담당이야. 아래 쇼츠 대본 문장들을 한 줄씩 검토해.
+제목: {title}
+{lines}
+
+고칠 것 (12/26 시험에서 실제로 나온 문제들):
+- 지어낸 일화 · 사건 (예: '미국에선 욕조로 숨은 개 덕에 토네이도를 피했죠' 같은 출처 없는 이야기)
+- 확인되지 않은 숫자 · 연도 · 연구 결과, 과장된 비교 ('90%가 틀리는', '1만 배' 등 확실하지 않으면)
+- 추측을 사실처럼 단정한 것, 견종 역사를 다른 견종과 섞은 것
+고치는 법: 문제 있는 문장만, 같은 길이 · 같은 말투로, 널리 확인된 사실로 바꾸거나 단정을 누그러뜨리기.
+문제없는 문장은 글자 하나도 바꾸지 말 것. 문장 개수는 그대로.
+JSON으로만 답해: {{"sentences": ["문장1", ...], "fixed": ["고친 이유 한 줄", ...]}}"""
+
+
+def fact_check(title: str, sentences: list[str]) -> list[str]:
+    """대본 사실 확인 — 지어낸 일화 · 확인 안 된 숫자를 고친 문장 목록 (실패하면 원래 문장 그대로)."""
+    try:
+        load_env()
+        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=HTTP)
+        lines = "\n".join(f"{i + 1}. {s}" for i, s in enumerate(sentences))
+        config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2)
+        fixed = os.environ.get("GEMINI_MODEL")
+        data = json.loads(_generate(client, [fixed] if fixed else FALLBACK_MODELS,
+                                    FACT_PROMPT.format(title=title, lines=lines), config).text)
+        out = [str(s).strip() for s in data.get("sentences") or []]
+        if len(out) != len(sentences) or not all(out):
+            print("  (사실 확인 결과 문장 수가 달라 원래 대본 사용)")
+            return sentences
+        for note in data.get("fixed") or []:
+            print(f"  🔎 사실 확인: {note}")
+        return out
+    except Exception as e:  # 실패해도 제작은 계속
+        print(f"  (사실 확인 건너뜀: {str(e)[:100]})")
+        return sentences

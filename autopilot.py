@@ -21,55 +21,138 @@ KST = timezone(timedelta(hours=9))
 CHANNEL = "투게독"
 HISTORY = BASE / "history.json"
 APP_URL = "https://togedog.app"
-PROFILE = ("투게독(TogeDog) — 강아지와 보호자를 위한 쇼츠 채널. 견종 이야기, 산책 꿀팁, 강아지 행동의 속뜻, "
-           "귀엽고 웃긴 강아지 순간을 다룸. 말투는 다정하고 친근한 존댓말. "
+PROFILE = ("투게독(TogeDog) — 강아지에 대한 모든 것을 알려 주는 지식 쇼츠 채널. 견종의 역사 · 원래 하던 일 · 생김새의 이유, "
+           "강아지 몸과 감각의 과학, 역사 속 강아지 이야기, 건강 · 훈련 상식을 정확하고 재미있게. 말투는 다정하고 친근한 존댓말. "
            "수의학적 진단·치료를 단정하지 않고, 위험한 음식 등 안전 정보는 정확하게. 정치·종교·자극적인 내용 금지.")
 
+# 12/26 사장님: "당연한 이야기를 주제로 만들고 있다 — 강아지에 대한 모든 걸 알려 주는 채널이어야 한다.
+#   견종 하나를 정해 특성 · 역사 등으로 늘려 나가면 주제가 훨씬 다양해진다" → 귀여운 공감 · 산책 팁 · 근거 없는 '속뜻' 중심을
+#   견종 주간 시리즈 + 과학 · 역사 · 건강 · 훈련 지식 중심으로 개편. 모든 주제는 '처음 듣는 구체적인 사실' 하나가 중심.
+ACCURACY = " 널리 확인된 사실만. 이름 · 연도 · 숫자는 확실할 때만 넣고 애매하면 빼기. 지어낸 일화 · 연구 금지."
 # 카테고리: (설명, 대본 지시, 목소리 톤, 태그)
-# 12/22: 첫 문장 고정 문구('알고 계셨나요?')는 주제가 안 보여서 → 주제 장면을 그대로 그리는 첫 문장으로 (잘 된 영상 공통점)
 CATEGORIES = {
-    "breed": ("견종 상식 — 한 견종의 성격 · 생김새의 이유 · 키울 때 알아둘 점 · 의외의 사실",
-              "첫 문장은 견종 이름과 의외의 특징을 바로 넣은 궁금증 (예: '리트리버가 날달걀을 물어도 안 깨뜨리는 이유'), 중간은 그 견종만의 특징 2~3개, "
-              "마지막은 '우리 집에도 이 친구 있다면 댓글로!'. 널리 알려진 사실만.",
-              "신기한 걸 알려주듯 밝고 다정하게",
-              ["견종", "강아지상식", "반려견"]),
-    "walk_tips": ("산책 꿀팁 — 계절 · 날씨 · 산책 매너 · 장비 · 강아지가 더 좋아하는 산책법",
-                  "첫 문장은 오늘 주제의 구체적인 산책 장면을 그대로 그린 공감 (예: '산책 나가자마자 줄을 끌고 달려가는 우리 강아지'), 중간은 바로 써먹는 팁 2~3개, "
-                  "마지막은 '오늘 산책에서 해 보세요'. 안전 정보는 정확하게.",
-                  "산책 나가기 전처럼 상쾌하고 경쾌하게",
-                  ["강아지산책", "산책꿀팁", "반려견"]),
-    "behavior": ("행동의 속뜻 — 강아지가 이런 행동을 하는 진짜 이유 (꼬리 · 귀 · 하품 · 빙글빙글 · 엉덩이 붙이기 등)",
-                 "첫 문장은 그 행동 장면을 구체적으로 그린 질문 (예: '부르면 오지는 않고 꼬리만 탁탁 치는 강아지, 왜일까요?'), 중간은 행동 하나와 그 이유 2~3가지, "
-                 "마지막은 '우리 아이는 언제 이러는지 댓글로!'. 진단처럼 단정하지 말 것.",
-                 "다정하고 사랑스럽게, 미소를 머금고",
+    "breed_deep": ("견종 집중 탐구 — 이번 주 견종 한 종류를 여러 각도로 깊게 (아래 '이번 견종 · 각도'를 따를 것)",
+                   "첫 문장은 견종 이름과 그 각도의 가장 놀라운 사실을 바로 (예: '웰시코기는 원래 소 떼를 몰던 목양견이에요'), "
+                   "중간은 그 사실의 이유 · 배경과 이어지는 구체적인 사실 2~3개, 마지막은 '이번 주는 OO 주간, 다음 이야기도 기대해 주세요'."
+                   + ACCURACY,
+                   "견종 다큐멘터리 해설자처럼 생생하고 다정하게",
+                   ["견종", "강아지상식", "반려견"]),
+    "science": ("강아지 몸과 감각의 과학 — 코 · 눈 · 귀 · 수염 · 발바닥 · 꼬리 · 체온 · 수면 · 소화 · 뇌의 구조와 연구로 밝혀진 사실",
+                "첫 문장은 몸의 놀라운 사실 하나를 구체적으로 (예: '강아지 코 안에는 냄새만 맡는 통로가 따로 있어요'), "
+                "중간은 그 구조가 왜 그런지 · 사람과 무엇이 다른지 2~3개, 마지막은 '처음 알았다면 좋아요!'." + ACCURACY,
+                "신기한 비밀을 알려 주듯 생생하고 리듬감 있게",
+                ["강아지상식", "강아지과학", "반려견"]),
+    "history": ("강아지 역사 · 문화 — 늑대에서 개가 된 과정, 고대 견종, 역사 속 유명한 개, 나라마다 다른 개 문화, 일하는 개(안내견 · 구조견 · 탐지견 · 썰매견)의 역사",
+                "첫 문장은 이야기의 가장 놀라운 장면이나 사실로 바로 시작, 중간은 실제 있었던 일 · 배경 2~3개, "
+                "마지막은 그 이야기가 오늘의 강아지와 이어지는 한 문장." + ACCURACY,
+                "옛날이야기를 들려주듯 몰입감 있게",
+                ["강아지역사", "강아지상식", "반려견"]),
+    "health": ("건강 · 관리 상식 — 보호자가 잘못 알고 있는 관리법, 먹으면 위험한 음식, 치아 · 피부 · 체중 · 예방접종 · 노령견 관리, 병원에 가야 할 신호",
+               "첫 문장은 보호자가 흔히 잘못 아는 것이나 꼭 알아야 할 사실 하나, 중간은 이유와 바로 써먹는 방법 2~3개, "
+               "마지막은 '걱정되면 꼭 동물병원에 물어보세요'처럼 안전하게. 진단 · 약 용량 단정 금지." + ACCURACY,
+               "믿음직한 수의 상식 선생님처럼 차분하고 다정하게",
+               ["강아지건강", "반려견관리", "반려견"]),
+    "training": ("훈련 · 교육의 과학 — 강아지가 배우는 원리, 사회화 시기, 문제 행동이 생기는 진짜 원인과 해결, 보호자가 흔히 하는 훈련 실수",
+                 "첫 문장은 보호자가 흔히 하는 실수나 의외의 원리 하나, 중간은 왜 그런지(학습 원리)와 바로 해 볼 방법 2~3개, "
+                 "마지막은 '오늘 한 번 해 보세요'." + ACCURACY,
+                 "든든한 훈련사처럼 쉽고 친근하게",
+                 ["강아지훈련", "반려견교육", "반려견"]),
+    "behavior": ("행동의 과학 — 연구 · 동물행동학으로 설명되는 강아지 행동 (늑대 시절 습성, 몸짓 언어, 의사소통)",
+                 "첫 문장은 그 행동 장면을 구체적으로, 중간은 행동학적 이유(조상의 습성 · 몸짓 언어의 의미) 2~3가지, "
+                 "마지막은 '우리 아이는 어떤지 댓글로!'. 귀엽다는 감상 · 근거 없는 추측 금지." + ACCURACY,
+                 "다정하지만 정확하게, 알려 주는 말투로",
                  ["강아지행동", "강아지심리", "반려견"]),
-    "cute": ("귀엽고 웃긴 순간 — 강아지만 할 수 있는 사랑스러운 행동 · 보호자만 아는 공감 포인트",
-             "'강아지 키우는 사람만 아는' 공감으로 시작, 귀여운 순간 3~4개를 짧고 리듬감 있게, "
-             "마지막은 '공감되면 좋아요!'. 짧고 웃음 나게.",
-             "웃음을 참으며 이야기하듯 장난스럽고 사랑스럽게",
-             ["강아지", "귀여운강아지", "댕댕이"]),
-    # 12/22 사장님: 주제 안에서 상식 · 퀴즈 콘텐츠 더 많이
-    "quiz": ("강아지 상식 퀴즈 — 보호자도 헷갈리는 강아지 상식 하나를 퀴즈로 (예: 강아지가 볼 수 있는 색은? · 강아지 코 지문은 사람 지문처럼 다를까? · 강아지가 하루에 자는 시간은?)",
-             "이 영상은 퀴즈 형식: 첫 문장은 질문 하나를 또렷하게 (예: '강아지가 꼬리를 오른쪽으로 흔들 때, 기분은?'), "
+    # 12/26 사장님: "견주들의 공감과 궁금증을 자극할 만한 내용으로" — 공감으로 시작하되 답은 진짜 정보
+    "owner_q": ("견주들이 진짜 궁금해하는 질문 — 키우면서 한 번쯤 '왜 그러지?' 하고 검색해 본 것 (견종마다 다른 버릇 · 몸 · 습관 포함), 답은 확인된 정보로",
+                "첫 문장은 견주라면 무릎을 칠 구체적인 장면 · 질문, 중간은 그 답(행동학 · 몸의 구조 · 견종 특성 등 확인된 이유) 2~3개와 "
+                "집에서 해 볼 수 있는 것 하나, 마지막은 '우리 집은 어떤지 댓글로!'. 귀엽다는 감상만 늘어놓기 · 근거 없는 추측 금지." + ACCURACY,
+                "견주 친구에게 '나도 그거 궁금했어!' 하며 알려 주듯 생생하고 다정하게",
+                ["견주공감", "강아지상식", "반려견"]),
+    "quiz": ("강아지 상식 퀴즈 — 보호자도 헷갈리는 사실 하나를 퀴즈로 (예: 강아지가 볼 수 있는 색은? · 강아지 코 지문은 다 다를까? · 세계에서 가장 오래된 견종은?)",
+             "이 영상은 퀴즈 형식: 첫 문장은 질문 하나를 또렷하게, "
              "둘째 문장은 '3초 드릴게요!'처럼 두세 단어로 아주 짧게 생각할 틈 (길게 끌면 이 구간에서 시청자가 떠남), 그다음 정답을 한 문장으로 시원하게 공개, "
              "이어서 이유 · 덧붙일 신기한 사실 1~2개, 마지막은 '맞히셨나요? 댓글로 정답 인증!'. "
-             "널리 확인된 사실만, 애매한 건 문제로 내지 말 것. 제목은 질문형으로 (예: '강아지 코 지문, 사람처럼 다 다를까?').",
+             "애매한 건 문제로 내지 말 것. 제목은 질문형으로." + ACCURACY,
              "퀴즈 진행자처럼 밝고 궁금하게, 정답에서 신나게",
              ["강아지퀴즈", "강아지상식", "반려견"]),
-    "trivia": ("강아지 잡학 · 신기한 사실 — 친구한테 말해 주고 싶은 강아지 이야기 (코 · 수염 · 발바닥 · 꼬리의 비밀, 강아지 역사, 세계의 유명한 강아지)",
-               "첫 문장은 '이거 알면 강아지가 달라 보여요' 같은 놀라운 사실 하나로 시작, 중간은 그 이유와 이어지는 신기한 사실 2개, "
-               "마지막은 '처음 알았다면 좋아요!'. 널리 확인된 사실만, 숫자가 확실하지 않으면 빼고.",
-               "신기한 비밀을 알려 주듯 생생하고 리듬감 있게",
-               ["강아지상식", "강아지잡학", "반려견"]),
 }
+_W = {"breed_deep": 4, "owner_q": 3, "science": 2, "history": 1, "health": 2, "training": 1, "behavior": 1, "quiz": 1}
 SLOTS = {
-    "morning": ("아침 6시 반. 일어나서 아침 산책 나가기 전의 보호자들", {"walk_tips": 1, "behavior": 3, "breed": 3, "cute": 3, "quiz": 2, "trivia": 2}),
-    "noon": ("점심 12시 반. 점심시간에 잠깐 쉬며 보는 보호자 · 직장인들", {"cute": 3, "breed": 3, "behavior": 2, "walk_tips": 1, "quiz": 3, "trivia": 2}),
-    "evening": ("저녁 6시. 퇴근길 · 저녁 산책 전에 가볍게 보는 사람들", {"cute": 3, "walk_tips": 2, "breed": 2, "behavior": 2}),
-    "night": ("밤 9시. 저녁 산책 뒤 강아지와 쉬는 보호자들", {"behavior": 3, "cute": 4, "breed": 2, "walk_tips": 1, "quiz": 2, "trivia": 2}),
+    "morning": ("아침 6시 반. 일어나서 아침 산책 나가기 전의 보호자들", _W),
+    "noon": ("점심 12시 반. 점심시간에 잠깐 쉬며 보는 보호자 · 직장인들", _W),
+    "evening": ("저녁 6시. 퇴근길 · 저녁 산책 전에 가볍게 보는 사람들", _W),
+    "night": ("밤 9시. 저녁 산책 뒤 강아지와 쉬는 보호자들", _W),
 }
-LABELS = {"breed": "견종 상식", "walk_tips": "산책 꿀팁", "behavior": "행동의 속뜻", "cute": "댕댕이 공감",
-          "quiz": "댕댕이 퀴즈", "trivia": "강아지 잡학"}
+LABELS = {"breed_deep": "견종 탐구", "science": "강아지 과학", "history": "강아지 역사", "health": "건강 상식",
+          "training": "훈련 상식", "behavior": "행동의 과학", "quiz": "댕댕이 퀴즈", "owner_q": "견주 궁금증",
+          # 예전 카테고리 (history.json 기록용)
+          "breed": "견종 상식", "walk_tips": "산책 꿀팁", "cute": "댕댕이 공감", "trivia": "강아지 잡학"}
+
+# 견종 주간 — 한 주(월~일)에 견종 하나, 그 주 견종 탐구 영상은 아래 각도를 겹치지 않게 하나씩
+# 이름은 stock_video.BREEDS 의 키와 같게 (그래야 배경에 그 견종만 나옴)
+WEEKLY_BREEDS = ["웰시코기", "진돗개", "골든리트리버", "시바견", "푸들", "보더콜리", "말티즈", "시베리안허스키", "비숑프리제",
+                 "닥스훈트", "포메라니안", "비글", "사모예드", "치와와", "래브라도리트리버", "프렌치불독", "시츄", "슈나우저",
+                 "요크셔테리어", "퍼그", "잭러셀", "달마시안", "그레이하운드", "말라뮤트", "파피용"]
+BREED_ANGLES = ["기원과 탄생 역사 (어느 나라 · 어떤 목적으로 만들어졌나)", "원래 하던 일과 그 일이 지금 성격에 남긴 흔적",
+                "이름의 유래", "생김새의 이유 (털 · 귀 · 꼬리 · 다리 · 체형이 왜 그렇게 생겼나)", "성격과 기질의 진짜 모습",
+                "잘 생기는 건강 문제와 미리 챙길 점", "털 관리와 털 빠짐의 진실", "필요한 운동량 · 놀이 방법",
+                "이 견종이 잘 맞는 사람 · 안 맞는 사람", "흔한 오해와 진실", "역사 속 · 유명한 이 견종 강아지",
+                "지능 · 훈련할 때 알아둘 점", "크기 · 수명 · 숫자로 보는 이 견종", "비슷한 견종과 다른 점",
+                "이 견종 보호자만 아는 특징"]
+
+
+# 첫 대사 방식 — 12/26 사장님: "영상 시작 대사가 다 비슷하다 ('~만 몰랐다고요~?' 같은 것). 다양하고 재미있게"
+# 영상마다 최근 4편과 다른 방식을 하나 골라 대본에 지시 (퀴즈는 질문 형식이라 제외)
+HOOKS = {
+    "fact": "가장 놀라운 사실을 단정형 한 문장으로 바로 던지기 (예: '웰시코기는 원래 소 떼를 몰던 개예요.')",
+    "number": "구체적인 숫자로 시작 (예: '사람보다 냄새를 1만 배 넘게 잘 맡아요.') — 확실한 숫자만",
+    "scene": "견주가 바로 떠올릴 장면을 현재형으로 생생하게 묘사 (예: '새벽 다섯 시, 침대 옆에서 들리는 한숨 소리.')",
+    "myth": "흔한 오해를 먼저 말하고 바로 뒤집기 (예: '강아지는 흑백으로 본다? 사실이 아니에요.')",
+    "story": "옛날이야기처럼 시간 · 장소로 시작 (예: '1800년대 영국의 한 탄광 마을.')",
+    "versus": "두 가지를 맞붙이기 (예: '시바견과 진돗개, 진짜 차이는 꼬리에 있어요.')",
+    "confess": "견주 입장의 솔직한 한마디로 시작 (예: '솔직히 우리 집 개가 천재인 줄 알았어요.')",
+    "command": "짧은 지시로 시작 (예: '지금 강아지 발바닥 냄새 한번 맡아 보세요.')",
+    "question": "답이 궁금해지는 구체적인 질문 하나 (예: '강아지는 왜 잠들기 전에 빙글빙글 돌까요?')",
+}
+BANNED_OPENERS = ("'~만 몰랐다고요?' · '알고 계셨나요?' · '혹시 ~ 본 적 있나요?' · '~하는 이유, 알려 드릴게요' · "
+                  "'오늘은 ~' · '여러분' 같은 뻔한 시작")
+
+
+# 영상 짜임 — 첫 대사만 바꿔서는 다 비슷해 보여서, 구성 자체를 영상마다 바꿈 (최근 4편과 안 겹치게, 퀴즈 카테고리는 제외)
+FORMATS = {
+    "deep": "한 가지 사실을 깊게 파고드는 설명형",
+    "myth": "오해와 진실 — 많은 보호자가 믿는 말 하나를 검증해 뒤집기",
+    "top3": "TOP3 — 같은 주제로 3가지를 3위부터 1위까지 짧고 빠르게",
+    "versus": "A vs B 대결 — 두 견종 · 두 방법 · 사람 vs 강아지를 맞붙여 비교",
+    "pov": "강아지 1인칭 시점 — 강아지가 직접 말하듯 (예: '나는 웰시코기. 내 원래 직업은요…'), 내용은 확인된 사실만",
+    "numbers": "숫자로 보기 — 확실한 숫자 3~4개로 풀어 가기",
+    "story": "실화 한 편 — 실제 있었던 일을 짧은 이야기로 (지어낸 일화 금지)",
+    "checklist": "체크리스트 — '해당되면 손가락 하나씩 접어 보세요' 하고 3~4개 짚기",
+    "whatif": "만약에 — '사람이 강아지 코를 가졌다면?' 같은 상상 질문을 사실로 풀기",
+}
+
+
+def pick_format(history: list[dict]) -> str:
+    recent = {h.get("format") for h in history[-4:]}
+    return random.choice([k for k in FORMATS if k not in recent] or list(FORMATS))
+
+
+def pick_hook(history: list[dict]) -> str:
+    recent = {h.get("hook") for h in history[-4:]}
+    return random.choice([k for k in HOOKS if k not in recent] or list(HOOKS))
+
+
+def weekly_breed(at: datetime) -> str:
+    y, w, _ = at.isocalendar()
+    return WEEKLY_BREEDS[(y * 53 + w) % len(WEEKLY_BREEDS)]
+
+
+def pick_breed_angle(breed: str, history: list[dict]) -> str:
+    done = {h.get("angle") for h in history if h.get("breed") == breed}
+    left = [a for a in BREED_ANGLES if a not in done]
+    return random.choice(left or BREED_ANGLES)
+
+
 BASE_TAGS = ["Shorts", "투게독", "강아지"]
 # 유튜브 예약 공개 시각 (KST) — 사장님 11/09 결정 06:30 / 18:00 / 21:00, 11/19 점심 12:30 추가 (하루 4편)
 # → 12/22 하루 3편: 18시 칸 폐지 (그 칸의 플레이 영상 조회수 중앙값 42회 vs 강아지 영상 약 1,000회)
@@ -151,7 +234,7 @@ def top_titles(history: list[dict], n: int = 8) -> list[str]:
 
 def run_once(slot: str, topic: str | None, upload: bool, privacy: str, category: str | None = None,
              publish_at: datetime | None = None) -> dict:
-    from script_writer import pick_topic, write_script
+    from script_writer import fact_check, pick_topic, write_script
     from shorts_maker import BGM_MOODS, make_shorts
 
     history = load_history()
@@ -162,14 +245,34 @@ def run_once(slot: str, topic: str | None, upload: bool, privacy: str, category:
     report("plan", f"이번 회차는 '{LABELS[category]}'로 갑니다!", "pd", stage="plan", slot=slot, category=category,
            label=LABELS[category], publish_at=publish_at.isoformat() if publish_at else None,
            topic=None, title=None, voice=None, progress=None)
+    breed = angle = ""
+    fmt = "" if category == "quiz" else pick_format(history)
+    focus = f"이번 카테고리: {cat_desc}"
+    if fmt:
+        focus += f"\n이번 영상 짜임: {FORMATS[fmt]} (이 짜임에 잘 맞는 주제로)"
+    if category == "breed_deep":
+        breed = weekly_breed(publish_at or datetime.now(KST))
+        angle = pick_breed_angle(breed, history)
+        focus += (f"\n이번 견종: {breed} (주제와 제목에 '{breed}'라는 이름을 그대로 넣을 것, 다른 견종 이야기 금지)"
+                  f"\n이번 각도: {angle}")
+        print(f"  🐕 이번 주 견종: {breed} · 각도: {angle}")
     if not topic:
         report("plan", "주제 회의 시작! 지난 영상이랑 안 겹치게 고를게요", "gemini")
-        topic = pick_topic(PROFILE, f"{SLOTS[slot][0]}\n이번 카테고리: {cat_desc}", [t for h in history for t in (h.get("topic"), h.get("title")) if t],
+        topic = pick_topic(PROFILE, f"{SLOTS[slot][0]}\n{focus}", [t for h in history for t in (h.get("topic"), h.get("title")) if t],
                            top_titles(history))
     report("plan", f"주제 확정: {topic}", "gemini", topic=topic)
     print(f"▶ [{slot}/{category}] 주제: {topic}")
     report("script", "대본 쓰기 시작합니다 ✍️", "gemini", stage="script")
-    s = write_script(f"{topic}\n(채널 콘셉트: {PROFILE})\n(카테고리 지침: {guide}){SCENE_RULE}", seconds=30)
+    hook = "" if category == "quiz" or fmt == "pov" else pick_hook(history)
+    opener = (f"\n(첫 문장 방식 — 카테고리 지침의 첫 문장 예시보다 우선: {HOOKS[hook]}. 예시 문장을 그대로 베끼지 말 것)" if hook else "")
+    opener += f"\n(첫 문장 금지: {BANNED_OPENERS})"
+    if fmt:
+        opener += f"\n(영상 짜임: {FORMATS[fmt]})"
+    last_titles = [h["title"] for h in history[-12:] if h.get("title")]
+    opener += ("\n(제목: '반전 이유 · 비밀 · 진짜 속뜻 · 놀라운 · 충격' 같은 말 남발 금지. 최근 제목들과 다른 형식 · 말투로 — 최근 제목: "
+               + " / ".join(last_titles) + ")")
+    s = write_script(f"{topic}\n(채널 콘셉트: {PROFILE})\n(카테고리 지침: {guide}){opener}{SCENE_RULE}", seconds=30)
+    s["sentences"] = fact_check(s["title"], s["sentences"])  # 12/26: 지어낸 일화 · 확인 안 된 숫자 거르기
     title, sentences = s["title"], s["sentences"]
     report("script", f"첫 문장은 \"{sentences[0]}\"", "gemini")
     report("script", f"제목 '{title}', 문장 {len(sentences)}개로 대본 확정!", "gemini", title=title)
@@ -184,6 +287,14 @@ def run_once(slot: str, topic: str | None, upload: bool, privacy: str, category:
 
     record = {"date": now.isoformat(timespec="minutes"), "slot": slot, "category": category, "topic": topic,
               "title": title, "file": out.name, "video_id": None}
+    if hook:  # 다음 영상이 최근 4편과 다른 첫 대사 방식을 고르게
+        record["hook"] = hook
+    if fmt:
+        record["format"] = fmt
+    record["first"] = sentences[0]
+    if breed:
+        record["breed"], record["angle"] = breed, angle
+        cat_tags = [breed, *cat_tags]
     if publish_at:
         record["publish_at"] = publish_at.isoformat()
     return finish(record, s, out, upload, privacy, publish_at, history, cat_tags)

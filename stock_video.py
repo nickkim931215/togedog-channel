@@ -124,28 +124,30 @@ def _is_dog(h) -> bool:
 
 
 def _other_animal(h) -> bool:
-    """태그에 다른 동물 이름이 있고 강아지 단어는 없으면 True → 후보에서 뺌."""
+    """태그에 다른 동물 이름이 하나라도 있으면 True → 후보에서 뺌.
+    12/26: 'dog' 태그가 같이 있으면 봐주던 예외 삭제 — 늑대 영상(62911)이 검색 결과에선 'wolf … dog' 태그로 와서 통과함."""
     raw = h.get("tags", "").lower()
     words = {w for t in raw.split(",") for w in [t.strip(), *t.split()]} | _tag_words(raw)
-    if words & DOG_WORDS:
-        return False
     return bool(words & OTHER_ANIMAL_WORDS)
 
 
 _EN_TAGS: dict[tuple[str, int], str | None] = {}
 
 
-def _en_ok(h, kind: str = "video") -> bool:
-    """다른 언어로 찾은 후보는 태그도 그 언어로 와서 다른 동물을 놓침 (12/04~12/11 늑대 · 사슴 · 비둘기 · 바다사자가
-    lobo · loup · 鳩 같은 태그로 통과) → 영어 태그를 다시 받아 확인. 확인 못 하면 안전하게 탈락."""
+def _en_ok(h, kind: str = "video", need_dog: bool = True) -> bool:
+    """후보마다 영상 번호로 영어 태그를 다시 받아 확인. 확인 못 하면 안전하게 탈락.
+    - 다른 언어로 찾은 후보는 태그도 그 언어로 와서 다른 동물을 놓침 (12/04~12/11 lobo · loup · 鳩)
+    - 영어 검색도 검색 결과 태그가 실제와 다름 (12/26: 늑대 62911 · 풍경 1076 · 오솔길 49063 이 검색에선 'dog' 태그)
+    need_dog = 다시 받은 태그에도 강아지 단어가 있어야 함 (견종 후보는 견종 이름만 있을 수 있어 False)."""
     lang = h.get("_lang", "en")
-    if lang == "en":
-        return not _other_animal(h)
+    if _other_animal(h):
+        return False
     k = (kind, h["id"])
     if k not in _EN_TAGS:
         url = "https://pixabay.com/api/videos/" if kind == "video" else "https://pixabay.com/api/"
         tags = None
-        for wait in (0, 5, 20):
+        time.sleep(0.7)  # Pixabay 분당 100회 한도 보호
+        for wait in (0, 5, 20, 60):
             time.sleep(wait)
             try:
                 r = requests.get(url, params={"key": os.environ["PIXABAY_API_KEY"], "id": h["id"]}, timeout=20)
@@ -165,16 +167,19 @@ def _en_ok(h, kind: str = "video") -> bool:
     if _other_animal({"tags": tags}):
         print(f"    🚫 다른 동물이라 제외 ({lang} 검색 · {tags[:50]})")
         return False
+    if need_dog and not _is_dog({"tags": tags}):
+        print(f"    🚫 실제 태그에 강아지가 없어 제외 ({lang} 검색 · {tags[:50]})")
+        return False
     return True
 
 
-def _dog_safe(items: list, n: int, get=lambda x: x, kind: str = "video") -> list:
-    """앞에서부터 다른 동물이 아닌 것만 n개 (영어 태그 확인은 필요한 만큼만)."""
+def _dog_safe(items: list, n: int, get=lambda x: x, kind: str = "video", need_dog: bool = True) -> list:
+    """앞에서부터 영상 번호로 다시 확인한 강아지 후보만 n개 (태그 확인은 필요한 만큼만)."""
     out = []
     for x in items:
         if len(out) >= n:
             break
-        if _en_ok(get(x), kind):
+        if _en_ok(get(x), kind, need_dog):
             out.append(x)
     return out
 
@@ -421,11 +426,18 @@ def _pixabay_pick(tries: list[tuple[str, bool]], used, min_sec, key, context: st
             continue
         if not judging:
             # 판단 없이: 관련도 최고점 후보 몇 개 중 랜덤 (매번 같은 영상 안 나오게)
-            return _take(random.choice([x for x in scored if x[0] == scored[0][0]][:6]), used)
+            top = [x for x in scored if x[0] == scored[0][0]][:6]
+            random.shuffle(top)
+            top = _dog_safe(top, 1, lambda c: c[3])
+            if top:
+                return _take(top[0], used)
+            continue
         # 관련도 최고점 -1 까지 넓게 모아 섞은 뒤 Gemini가 고름
         pool = [x for x in scored if x[0] >= scored[0][0] - 1][:JUDGE_MAX * 3]
         random.shuffle(pool)
-        pool = pool[:JUDGE_MAX]
+        pool = _dog_safe(pool, JUDGE_MAX, lambda c: c[3])
+        if not pool:
+            continue
         idx, alt = _judge(pool, q, context)
         judged += 1
         if idx is None:
@@ -633,7 +645,7 @@ def _breed_clip(breed: str, used, min_sec, key, context: str) -> str | None:
                     if (kind, h["id"]) not in rejected]
             if kind == "video":
                 hits = [h for h in hits if _best_file(h)]
-            hits = _dog_safe(hits, JUDGE_MAX, kind=kind)
+            hits = _dog_safe(hits, JUDGE_MAX, kind=kind, need_dog=False)
             if not hits:
                 continue
             pool = [(0, 0, 0, h, _best_file(h) if kind == "video" else None) for h in hits]
@@ -677,7 +689,7 @@ def _any_dog_clip(used, min_sec, key) -> str | None:
             hits.sort(key=lambda h: h.get("duration", 0) >= min_sec, reverse=True)
             top = hits[:15]
             random.shuffle(top)
-            for h in top[:4]:
+            for h in _dog_safe(top, 4):
                 try:
                     path = _take((0, 0, 0, h, _best_file(h)), used)
                 except requests.RequestException:
@@ -692,8 +704,11 @@ def _any_dog_clip(used, min_sec, key) -> str | None:
         hits = [h for h in r.json().get("hits", [])
                 if ("pixabay-img", h["id"]) not in used
                 and _is_dog(h)]
+        hits = hits[:20]
+        random.shuffle(hits)
+        hits = _dog_safe(hits, 1, kind="photo")
         if hits:
-            h = random.choice(hits[:20])
+            h = hits[0]
             used.add(("pixabay-img", h["id"]))
             img = Path(_download(h.get("largeImageURL") or h["webformatURL"], CACHE / "pixabay_img" / f"{h['id']}.jpg"))
             print(f"    🐕 맞는 영상이 없어 일반 강아지 사진·일러스트로 ({q})")

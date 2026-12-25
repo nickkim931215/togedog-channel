@@ -19,7 +19,7 @@ on:
         description: "카테고리 (비우면 시간대별 랜덤)"
         required: false
         type: choice
-        options: ["", breed, walk_tips, behavior, cute]
+        options: ["", breed_deep, owner_q, science, history, health, training, behavior, quiz]
       topic:
         description: "주제 (비우면 AI가 선정)"
         required: false
