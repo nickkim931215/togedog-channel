@@ -3374,5 +3374,29 @@
   ],
   "bgm": "game.mp3",
   "style": "pastel_jelly"
+ },
+ {
+  "date": "2026-12-27T04:40+09:00",
+  "slot": "morning",
+  "category": "owner_q",
+  "topic": "혼날 때 눈썹을 슬그머니 치켜올려 사람을 무장해제시키는 비결: 늑대의 얼굴 vs 강아지의 눈썹 근육 (핵심 사실: 포츠머스 대학교 연구에 따르면 강아지는 조상인 늑대에게는 없는 '내측 눈썹 올림근(LAOM)'을 가축화 과정에서 새롭게 발달시켜, 사람 아기처럼 눈을 크고 순하게 보이도록 눈썹 안쪽을 들어 올릴 수 있습니다.)",
+  "title": "늑대에게 없고 강아지에게만 있는 눈썹 근육",
+  "file": "20261227_0440_morning_늑대에게_없고_강아지에게만_있는_눈썹_근육.mp4",
+  "video_id": "_grq3Do99mc",
+  "hook": "versus",
+  "format": "versus",
+  "first": "늑대의 매서운 눈매와 강아지의 억울한 눈망울, 차이는 눈썹에 있어요.",
+  "publish_at": "2026-12-28T06:30:00+09:00",
+  "clips": [
+   "pixabay:156318",
+   "pixabay:234409",
+   "pixabay:45373",
+   "pixabay:152594",
+   "pixabay:139433",
+   "pixabay:15305",
+   "pixabay:109816"
+  ],
+  "bgm": "game.mp3",
+  "style": "handwritten_diary"
  }
 ]
