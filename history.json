@@ -3398,5 +3398,31 @@
   ],
   "bgm": "game.mp3",
   "style": "handwritten_diary"
+ },
+ {
+  "date": "2026-12-27T16:45+09:00",
+  "slot": "noon",
+  "category": "breed_deep",
+  "topic": "단 3번 만에 주인을 조종한다? 말티즈의 무서운 관찰 지능 '역훈련' 3단계 (핵심 사실: 수천 년간 반려견으로만 살아온 말티즈는 사람의 표정과 반응을 읽는 사회적 지능이 뛰어나, 짖거나 물건을 물었을 때 보호자가 다가오는 인과관계를 단 2~3회 만에 학습해 역으로 사람을 부리는 '역조건화'를 일으킵니다.)",
+  "title": "말티즈가 사람을 역훈련시키는 3단계 과정",
+  "file": "20261227_1645_noon_말티즈가_사람을_역훈련시키는_3단계_과정.mp4",
+  "video_id": "ZIgOvDJtBvI",
+  "hook": "confess",
+  "format": "numbers",
+  "first": "분명 내가 개를 키우는데 개가 날 훈련시키는 기분이에요.",
+  "breed": "말티즈",
+  "angle": "지능 · 훈련할 때 알아둘 점",
+  "publish_at": "2026-12-28T12:30:00+09:00",
+  "clips": [
+   "pixabay-img:4087544",
+   "pixabay-img:3738260",
+   "pixabay-img:1158929",
+   "pixabay-img:2904382",
+   "pixabay-img:5794971",
+   "pixabay-img:753064",
+   "pixabay-img:4828846"
+  ],
+  "bgm": "game.mp3",
+  "style": "mood_cinema"
  }
 ]
