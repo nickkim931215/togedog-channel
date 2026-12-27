@@ -3424,5 +3424,29 @@
   ],
   "bgm": "game.mp3",
   "style": "mood_cinema"
+ },
+ {
+  "date": "2026-12-28T02:31+09:00",
+  "slot": "night",
+  "category": "health",
+  "topic": "치석 긁어낸다고 덥석 줬다가 강아지 대왕 어금니 박살 내는 위험한 간식 TOP 3 (핵심 사실: 미국수의치과협회(AVDC)에 따르면 손톱으로 눌렀을 때 자국이 나지 않는 단단한 소 우족, 익힌 사골뼈, 사슴뿔은 치아 에나멜보다 경도가 높아 씹는 힘이 강한 강아지의 상악 제4전구치(가장 큰 어금니)를 부러뜨리는 주원인입니다.)",
+  "title": "강아지 대왕 어금니 부러뜨리는 위험 간식 TOP3",
+  "file": "20261228_0231_night_강아지_대왕_어금니_부러뜨리는_위험_간식_TOP3.mp4",
+  "video_id": "OdRRC83CDBU",
+  "hook": "fact",
+  "format": "top3",
+  "first": "단단한 개껌으로 치석 긁으려다 대왕 어금니가 먼저 부러집니다.",
+  "publish_at": "2026-12-28T21:00:00+09:00",
+  "clips": [
+   "pixabay:180830",
+   "pixabay:153839",
+   "pixabay:152379",
+   "pixabay:77624",
+   "pixabay:85663",
+   "pixabay:5631",
+   "pixabay:156424"
+  ],
+  "bgm": "game.mp3",
+  "style": "info_card"
  }
 ]
