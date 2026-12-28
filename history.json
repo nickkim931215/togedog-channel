@@ -3472,5 +3472,31 @@
   ],
   "bgm": "game.mp3",
   "style": "pop_sticker"
+ },
+ {
+  "date": "2026-12-28T17:50+09:00",
+  "slot": "noon",
+  "category": "breed_deep",
+  "topic": "가족 중 딱 한 사람만 독점하는 말티즈의 까칠한 행동, 편애가 아닌 자원 집착이다? (핵심 사실: 역사적으로 특정 한 사람의 간호견이자 동반자로 개량된 말티즈는 주인을 살아있는 '핵심 생존 자원'으로 인식해 다른 가족의 접근을 막는 자원 보호 본능(Resource guarding)을 보입니다.)",
+  "title": "가족 중 한 사람만 지키는 말티즈의 계산",
+  "file": "20261228_1750_noon_가족_중_한_사람만_지키는_말티즈의_계산.mp4",
+  "video_id": "o3ablpNVJBY",
+  "hook": "story",
+  "format": "myth",
+  "first": "고대 지중해의 귀족 반려견.",
+  "breed": "말티즈",
+  "angle": "성격과 기질의 진짜 모습",
+  "publish_at": "2026-12-29T12:30:00+09:00",
+  "clips": [
+   "pixabay-img:3304166",
+   "pixabay-img:1123016",
+   "pixabay-img:4586317",
+   "pixabay-img:3158585",
+   "pixabay-img:3209089",
+   "pixabay-img:4017521",
+   "pixabay-img:4438183"
+  ],
+  "bgm": "game.mp3",
+  "style": "pastel_jelly"
  }
 ]
