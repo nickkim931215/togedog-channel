@@ -3498,5 +3498,52 @@
   ],
   "bgm": "game.mp3",
   "style": "pastel_jelly"
+ },
+ {
+  "date": "2026-12-29T06:42+09:00",
+  "slot": "night",
+  "category": "science",
+  "topic": "만약 사람이 강아지 발바닥을 갖는다면 영하 10도 눈밭을 맨발로 뛰어다녀도 괜찮을까? (핵심 사실: 강아지 발바닥 패드에는 펭귄과 같은 '동정맥 문합(AVA)' 역류 열교환 시스템이 있어, 차가운 눈에 닿는 순간 동맥피가 정맥피를 데워 체온 손실과 동상을 완벽히 차단합니다.)",
+  "title": "사람 발 대신 강아지 발로 눈밭을 달린다면",
+  "file": "20261229_0642_night_사람_발_대신_강아지_발로_눈밭을_달린다면.mp4",
+  "video_id": "M_1YjYCAyak",
+  "hook": "command",
+  "format": "whatif",
+  "first": "지금 내 발과 강아지 발바닥을 나란히 내려다보세요.",
+  "publish_at": "2026-12-29T21:00:00+09:00",
+  "clips": [
+   "pixabay:135025",
+   "pixabay:63206",
+   "pixabay:231913",
+   "pixabay:205511",
+   "pixabay:63205",
+   "pixabay:63216",
+   "pixabay:150135"
+  ],
+  "bgm": "game.mp3",
+  "style": "handwritten_diary"
+ },
+ {
+  "date": "2026-12-29T06:48+09:00",
+  "slot": "morning",
+  "category": "training",
+  "topic": "바닷속 범고래를 때릴 수 없었던 한 조련사가 현대 반려견 훈련의 판도를 완전히 바꾼 사건 (핵심 사실: 해양생물학자 캐런 프라이어는 물속 동물에게 줄이나 체벌을 쓸 수 없다는 한계 때문에 소리 신호와 즉각적인 보상을 연결하는 훈련법을 정립했고, 이 기법이 육지로 건너오며 전 세계 반려견 긍정강화 교육인 '클리커 트레이닝'으로 발전했습니다.)",
+  "title": "범고래가 바꾼 강아지 훈련법",
+  "file": "20261229_0648_morning_범고래가_바꾼_강아지_훈련법.mp4",
+  "video_id": "W9TCa5q5y2E",
+  "hook": "number",
+  "format": "story",
+  "first": "몸무게 6톤의 거대한 범고래는 목줄로 당길 수도 혼낼 수도 없어요.",
+  "publish_at": "2026-12-30T06:30:00+09:00",
+  "clips": [
+   "pixabay:366361",
+   "pixabay:77534",
+   "pixabay:18674",
+   "pixabay:41063",
+   "pixabay:132355",
+   "pixabay:135025"
+  ],
+  "bgm": "game.mp3",
+  "style": "cinema_gold"
  }
 ]
