@@ -3603,5 +3603,29 @@
   ],
   "bgm": "game.mp3",
   "style": "info_card"
+ },
+ {
+  "date": "2026-12-30T06:56+09:00",
+  "slot": "morning",
+  "category": "owner_q",
+  "topic": "첫 발 내딛을 때 왼발 vs 오른발? 수컷 강아지와 암컷 강아지의 앞발잡이 대결 (핵심 사실: 북아일랜드 퀸스 대학교 연구팀에 따르면 간식을 꺼내거나 계단을 내려갈 때 수컷 반려견의 약 70%는 왼앞발을, 암컷 반려견의 약 70%는 오른앞발을 먼저 사용하는 성호르몬 관련 편측성이 확인되었습니다.)",
+  "title": "수컷은 왼발 암컷은 오른발 강아지 앞발 대결",
+  "file": "20261230_0656_morning_수컷은_왼발_암컷은_오른발_강아지_앞발_대결.mp4",
+  "video_id": "n8nq_NPbFlE",
+  "hook": "fact",
+  "format": "versus",
+  "first": "강아지도 성별에 따라 주로 쓰는 앞발이 다릅니다.",
+  "publish_at": "2026-12-31T06:30:00+09:00",
+  "clips": [
+   "pixabay:387041",
+   "pixabay:135025",
+   "pixabay:156318",
+   "pixabay:62488",
+   "pixabay:298702",
+   "pixabay:157990",
+   "pixabay:15305"
+  ],
+  "bgm": "game.mp3",
+  "style": "mood_cinema"
  }
 ]
