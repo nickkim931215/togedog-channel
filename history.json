@@ -3545,5 +3545,31 @@
   ],
   "bgm": "game.mp3",
   "style": "cinema_gold"
+ },
+ {
+  "date": "2026-12-29T11:36+09:00",
+  "slot": "noon",
+  "category": "breed_deep",
+  "topic": "단두대 처형장에 오른 메리 여왕의 드레스 자락 밑에서 발견된 말티즈 (핵심 사실: 1587년 스코틀랜드의 메리 여왕이 참수형을 당할 때 그녀의 말티즈가 드레스 속치마 속에 몰래 숨어 형장까지 동행했고, 여왕이 처형된 후 피 묻은 시신 곁을 떠나지 않아 억지로 떼어내야 했습니다.)",
+  "title": "단두대 드레스 속 숨겨진 메리 여왕의 말티즈",
+  "file": "20261229_1136_noon_단두대_드레스_속_숨겨진_메리_여왕의_말티즈.mp4",
+  "video_id": "kHHM-gXx2Ig",
+  "hook": "versus",
+  "format": "deep",
+  "first": "서슬 퍼런 참수대와 작고 하얀 강아지, 전혀 어울리지 않죠.",
+  "breed": "말티즈",
+  "angle": "역사 속 · 유명한 이 견종 강아지",
+  "publish_at": "2026-12-30T12:30:00+09:00",
+  "clips": [
+   "pixabay-img:1027549",
+   "pixabay-img:1037702",
+   "pixabay-img:3508671",
+   "pixabay-img:1116666",
+   "pixabay-img:1158934",
+   "pixabay-img:4229121",
+   "pixabay-img:312904"
+  ],
+  "bgm": "game.mp3",
+  "style": "pop_sticker"
  }
 ]
