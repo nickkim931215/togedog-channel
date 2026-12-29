@@ -3571,5 +3571,37 @@
   ],
   "bgm": "game.mp3",
   "style": "pop_sticker"
+ },
+ {
+  "date": "2026-12-30T04:04+09:00",
+  "slot": "night",
+  "category": "science",
+  "topic": "어두운 밤에도 불 끈 방에서 가구에 절대 부딪히지 않는 강아지 '얼굴 수염' 감각 체크리스트 (핵심 사실: 강아지 수염(동모)의 뿌리는 수백 개의 신경 섬유가 밀집된 혈액동(Blood sinus)으로 둘러싸여 있어, 눈에 의존하지 않고도 공기 흐름과 압력의 미세한 변화를 감지해 장애물과의 거리를 0.1cm 단위로 파악합니다.)",
+  "title": "불 끈 방에서 안 부딪히는 강아지 수염 체크리스트",
+  "file": "20261230_0404_night_불_끈_방에서_안_부딪히는_강아지_수염_체크리스트.mp4",
+  "video_id": "T_ZNPsRe_nU",
+  "hook": "confess",
+  "format": "checklist",
+  "first": "1. 불 다 끈 방에서도 척척 걷길래 야간 투시경을 쓴 줄 알았어요.",
+  "publish_at": "2026-12-30T21:00:00+09:00",
+  "clips": [
+   "pixabay:111929",
+   "pixabay:40357",
+   "pixabay:119049",
+   "pixabay:110147",
+   "pixabay:138883",
+   "pixabay:15304",
+   "pixabay:171030",
+   "pixabay:115180",
+   "pixabay:109612",
+   "pixabay:1068",
+   "pixabay:24749",
+   "pixabay:132355",
+   "pixabay:21463",
+   "pixabay:15305",
+   "pixabay:98829"
+  ],
+  "bgm": "game.mp3",
+  "style": "info_card"
  }
 ]
