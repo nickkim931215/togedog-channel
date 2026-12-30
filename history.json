@@ -3627,5 +3627,31 @@
   ],
   "bgm": "game.mp3",
   "style": "mood_cinema"
+ },
+ {
+  "date": "2026-12-30T17:36+09:00",
+  "slot": "noon",
+  "category": "science",
+  "topic": "옛날 모니터는 무시하고 최신 120Hz 화면에만 반응하는 강아지 눈의 과학적 수치 (핵심 사실: 강아지의 깜빡임 융합 주파수(CFF)는 약 70~80Hz로 사람(약 50~60Hz)보다 높아, 60Hz 이하의 구형 화면은 끊어지는 슬라이드쇼로 인식하지만 120Hz 이상 고주사율 화면은 부드러운 현실 영상으로 봅니다.)",
+  "title": "120헤르츠 화면에만 댕댕이가 짖는 기준 수치",
+  "file": "20261230_1736_noon_120헤르츠_화면에만_댕댕이가_짖는_기준_수치.mp4",
+  "video_id": "KkUm_aP7HQ0",
+  "hook": "myth",
+  "format": "numbers",
+  "first": "강아지는 TV 화면을 아예 못 본다? 완전히 틀린 오해예요.",
+  "publish_at": "2026-12-31T12:30:00+09:00",
+  "clips": [
+   "pixabay:15305",
+   "pixabay:75929",
+   "pixabay:85663",
+   "pixabay:251873",
+   "pixabay:210733",
+   "pixabay:237987",
+   "pixabay:237988",
+   "pixabay:26314",
+   "pixabay:178993"
+  ],
+  "bgm": "game.mp3",
+  "style": "pastel_jelly"
  }
 ]
