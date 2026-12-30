@@ -3653,5 +3653,31 @@
   ],
   "bgm": "game.mp3",
   "style": "pastel_jelly"
+ },
+ {
+  "date": "2026-12-31T03:42+09:00",
+  "slot": "night",
+  "category": "breed_deep",
+  "topic": "말티즈 귀 끝에 옅은 노란 털이 섞여 있으면 믹스견이라는 흔한 오해 (핵심 사실: 머리부터 발끝까지 완전한 순백색만 허용되는 다른 백색 견종들과 달리, 세계애견연맹(FCI) 공식 표준서에서 말티즈는 귀 부위의 옅은 레몬색이나 상아색(Ivory) 음영을 결격 사유가 아닌 정식 순종 기준으로 인정합니다.)",
+  "title": "말티즈 귀 끝에 물든 연노랑 털의 FCI 혈통 기준",
+  "file": "20261231_0342_night_말티즈_귀_끝에_물든_연노랑_털의_FCI_혈통_기준.mp4",
+  "video_id": "1dRzyx0shX0",
+  "hook": "scene",
+  "format": "myth",
+  "first": "햇살 아래 말티즈 귀를 넘기다 발견한 옅은 노란 털.",
+  "breed": "말티즈",
+  "angle": "비슷한 견종과 다른 점",
+  "publish_at": "2026-12-31T21:00:00+09:00",
+  "clips": [
+   "pixabay-img:1309377",
+   "pixabay-img:1133316",
+   "pixabay-img:6949183",
+   "pixabay-img:753418",
+   "pixabay-img:3072544",
+   "pixabay-img:1254326",
+   "pixabay-img:4828847"
+  ],
+  "bgm": "game.mp3",
+  "style": "cinema_gold"
  }
 ]
