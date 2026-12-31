@@ -3753,5 +3753,29 @@
   ],
   "bgm": "game.mp3",
   "style": "mood_cinema"
+ },
+ {
+  "date": "2027-01-01T06:31+09:00",
+  "slot": "morning",
+  "category": "history",
+  "topic": "1912년 침몰한 타이타닉호에 탑승했던 강아지 12마리 중 생존견 3마리가 남긴 기록 (핵심 사실: 1912년 타이타닉호에 정식 탑승했던 반려견 12마리 중 살아남은 3마리는 모두 체중 5kg 미만의 소형견(포메라니안 2마리, 페키니즈 1마리)으로 구명보트 좌석을 차지하지 않아 코트 품에 숨겨져 구조될 수 있었습니다.)",
+  "title": "타이타닉 생존견 3마리의 5kg 공식",
+  "file": "20270101_0631_morning_타이타닉_생존견_3마리의_5kg_공식.mp4",
+  "video_id": "vbSvic9kuTc",
+  "hook": "myth",
+  "format": "numbers",
+  "first": "타이타닉호의 모든 동물은 탈출하지 못했다는 건 오해예요.",
+  "publish_at": "2027-01-02T06:30:00+09:00",
+  "clips": [
+   "pixabay:237987",
+   "pixabay:190642",
+   "pixabay:389176",
+   "pixabay:154222",
+   "pixabay:229565",
+   "pixabay:299586",
+   "pixabay:37477"
+  ],
+  "bgm": "game.mp3",
+  "style": "cinema_gold"
  }
 ]
