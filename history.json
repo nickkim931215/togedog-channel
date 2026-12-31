@@ -3703,5 +3703,31 @@
   ],
   "bgm": "game.mp3",
   "style": "info_card"
+ },
+ {
+  "date": "2026-12-31T17:34+09:00",
+  "slot": "noon",
+  "category": "breed_deep",
+  "topic": "겨울마다 말티즈의 새까만 코가 분홍빛으로 바래는 과학적 이유 TOP 3 (핵심 사실: 말티즈의 멜라닌 합성 효소인 티로시나아제는 온도에 민감해 겨울철 낮은 기온과 일조량 부족으로 활성이 저하되며 코 중앙이 핑크빛으로 변하는 '스노우 노즈' 현상이 발생합니다.)",
+  "title": "겨울 말티즈 까만 코 탈색되는 요인 TOP3",
+  "file": "20261231_1734_noon_겨울_말티즈_까만_코_탈색되는_요인_TOP3.mp4",
+  "video_id": "ARqmVjA4GXk",
+  "hook": "confess",
+  "format": "top3",
+  "first": "까맣던 우리 집 말티즈 코에 병이 난 줄 알았습니다.",
+  "breed": "말티즈",
+  "angle": "이 견종 보호자만 아는 특징",
+  "publish_at": "2027-01-01T12:30:00+09:00",
+  "clips": [
+   "pixabay-img:7862032",
+   "pixabay-img:1143500",
+   "pixabay-img:1158957",
+   "pixabay-img:1127617",
+   "pixabay-img:1144641",
+   "pixabay-img:10284381",
+   "pixabay-img:1158946"
+  ],
+  "bgm": "game.mp3",
+  "style": "pop_sticker"
  }
 ]
