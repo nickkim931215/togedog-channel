@@ -3777,5 +3777,28 @@
   ],
   "bgm": "game.mp3",
   "style": "cinema_gold"
+ },
+ {
+  "date": "2027-01-01T17:54+09:00",
+  "slot": "noon",
+  "category": "owner_q",
+  "topic": "산책 중 비둘기나 고양이를 마주치면 한쪽 앞발을 들고 석상처럼 얼어붙는 이유 (핵심 사실: 사냥감을 발견했을 때 한쪽 앞발을 구부려 들고 몸을 일직선으로 굳히는 행동은 조렵견이 포식 과정 중 '추적'과 '돌진' 사이의 멈춤 상태를 유지하도록 선택 번식되어 고착화된 유전적 고정 행동 패턴(Pointing)입니다.)",
+  "title": "0.1초 만에 앞발 꺾는 댕댕이의 조준 자세",
+  "file": "20270101_1754_noon_0.1초_만에_앞발_꺾는_댕댕이의_조준_자세.mp4",
+  "video_id": "NyB_sJLuc1I",
+  "hook": "number",
+  "format": "deep",
+  "first": "산책길 1초 만에 한쪽 앞발을 꺾고 석상처럼 굳는 순간이 있습니다.",
+  "publish_at": "2027-01-02T12:30:00+09:00",
+  "clips": [
+   "pixabay:229589",
+   "pixabay:251873",
+   "pixabay:217609",
+   "pixabay:98824",
+   "pixabay:156318",
+   "pixabay:301910"
+  ],
+  "bgm": "game.mp3",
+  "style": "handwritten_diary"
  }
 ]
