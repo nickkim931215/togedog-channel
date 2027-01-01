@@ -3800,5 +3800,29 @@
   ],
   "bgm": "game.mp3",
   "style": "handwritten_diary"
+ },
+ {
+  "date": "2027-01-02T04:01+09:00",
+  "slot": "night",
+  "category": "training",
+  "topic": "만약 말로 하는 '앉아' 명령과 손짓을 동시에 다르게 주면 강아지는 어느 쪽을 따를까? (핵심 사실: 헝가리 외트뵈시 로란드 대학교 동물행동학 연구팀의 실험 결과, 언어 명령과 시각적 몸짓 신호가 충돌할 때 반려견의 약 82%는 사람의 목소리를 완전히 무시하고 오직 시각적 제스처만을 선택해 따르는 것으로 확인되었습니다.)",
+  "title": "말과 손짓이 충돌할 때 반려견 82%의 선택",
+  "file": "20270102_0401_night_말과_손짓이_충돌할_때_반려견_82%의_선택.mp4",
+  "video_id": "ZaDPaKm1EVM",
+  "hook": "command",
+  "format": "whatif",
+  "first": "강아지 앞에서 입은 앉아, 손은 엎드려 신호를 줘 보세요.",
+  "publish_at": "2027-01-02T21:00:00+09:00",
+  "clips": [
+   "pixabay:237987",
+   "pixabay:119587",
+   "pixabay:157288",
+   "pixabay:110228",
+   "pixabay:131370",
+   "pixabay:77534",
+   "pixabay:37072"
+  ],
+  "bgm": "game.mp3",
+  "style": "info_card"
  }
 ]
