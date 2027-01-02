@@ -3897,5 +3897,30 @@
   ],
   "bgm": "game.mp3",
   "style": "handwritten_diary"
+ },
+ {
+  "date": "2027-01-03T05:16+09:00",
+  "slot": "morning",
+  "category": "training",
+  "topic": "무시하면 고쳐진대서 뒀더니 더 심하게 짖는 이유: 소광 폭발의 1주일 고비 (핵심 사실: 행동주의 심리학에서 문제 행동에 대한 보상과 관심을 완전히 차단했을 때, 행동이 소멸하기 직전 일시적으로 빈도와 강도가 2~3배 폭발하는 '소광 폭발(Extinction Burst)' 구간이 필연적으로 발생합니다.)",
+  "title": "무시할수록 3배 더 짖는 강아지의 소광 폭발 구간",
+  "file": "20270103_0516_morning_무시할수록_3배_더_짖는_강아지의_소광_폭발_구간.mp4",
+  "video_id": "_4qH9uBDxQI",
+  "hook": "scene",
+  "format": "deep",
+  "first": "퇴근 후 눈도 안 마주치고 돌아섰는데 목청 터져라 짖는 거실.",
+  "publish_at": "2027-01-04T06:30:00+09:00",
+  "clips": [
+   "pixabay:45973",
+   "pixabay:85663",
+   "pixabay:45972",
+   "pixabay:31100",
+   "pixabay:132168",
+   "pixabay:189876",
+   "pixabay:109612",
+   "pixabay:132358"
+  ],
+  "bgm": "game.mp3",
+  "style": "pop_sticker"
  }
 ]
