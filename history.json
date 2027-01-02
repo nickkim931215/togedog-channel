@@ -3871,5 +3871,31 @@
   ],
   "bgm": "game.mp3",
   "style": "pastel_jelly"
+ },
+ {
+  "date": "2027-01-03T02:33+09:00",
+  "slot": "night",
+  "category": "breed_deep",
+  "topic": "고대 로마 귀족들이 말티즈를 온종일 품에 꼭 안고 다녔던 기상천외한 이유 TOP 3 (핵심 사실: 고대 로마 귀족 여성들은 말티즈의 약 38~39도에 달하는 높은 체온을 복통과 위경련 완화용 천연 온열팩으로 썼을 뿐 아니라 사람 옷의 해충을 대신 유인하는 '살아있는 벼룩 덫' 목적으로 품에 품고 다녔습니다.)",
+  "title": "로마 귀족이 말티즈를 품에 안던 용도 TOP 3",
+  "file": "20270103_0233_night_로마_귀족이_말티즈를_품에_안던_용도_TOP_3.mp4",
+  "video_id": "wKVPGeg4g6g",
+  "hook": "fact",
+  "format": "top3",
+  "first": "말티즈는 로마 귀족들이 품에 꼭 안고 다니던 만능 생활견이에요.",
+  "breed": "말티즈",
+  "angle": "기원과 탄생 역사 (어느 나라 · 어떤 목적으로 만들어졌나)",
+  "publish_at": "2027-01-03T21:00:00+09:00",
+  "clips": [
+   "pixabay-img:4722533",
+   "pixabay-img:1134492",
+   "pixabay-img:4834370",
+   "pixabay-img:2681767",
+   "pixabay-img:1166219",
+   "pixabay-img:1884253",
+   "pixabay-img:4820566"
+  ],
+  "bgm": "game.mp3",
+  "style": "handwritten_diary"
  }
 ]
